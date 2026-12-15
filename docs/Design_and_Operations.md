@@ -57,3 +57,9 @@ The API adds no database entities. It exposes the existing assessment, review, a
 Documents with exactly identical content are deduplicated globally. Changed content under the same key creates a retained version. Consequently, identical text uploaded with a different key does not create a second provenance record; distinct-source provenance for identical bodies would require a future design change. The current release retains the schema scope.
 
 Containers separate the API, PostgreSQL and worker processes and persist database and object/model volumes. PostgreSQL is not exposed to a host port. The HTTPS reverse proxy is the external boundary; the API remains loopback-bound in the host configuration. This single-VM layout has no high availability or managed backup service. Deployment is verified separately from local tests and static website publication.
+
+## Free browser demonstration
+
+The public website exposes no privileged backend. Customer, Reviewer and Admin are browser-only demonstration views. JavaScript executes the exact exported health forest using float32 inputs, then rounds the score to six decimals and applies the retained simulated pricing rule. Browser_Demo_Verification.json records 516 parity cases and workflow checks. Model export contains learned tree parameters, not training rows. Quotes and simulated policies remain in localStorage for that origin and browser profile; JSON exports identify their simulation status. Reload preserves records; reset removes only those demo records. No real personal information is allowed.
+
+Browser document search is keyword matching over 12 preloaded public/synthetic source snapshots, with full text and provenance. It is not the Python TF-IDF service or a newly executed classification job. The model page shows recorded training evidence and cannot trigger training or deployment. Local API authentication, database authorization, 52-table scope and worker processing remain unchanged.

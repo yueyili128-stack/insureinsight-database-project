@@ -1,6 +1,6 @@
 # Local execution and review
 
-GitHub Pages is a static showcase. To interact, install Docker and Python 3, clone/download the repository, open its root folder, and run:
+GitHub Pages provides a passwordless browser simulation with exported-model health inference, browser-only quote/policy records, preloaded documents and recorded training evidence. No real backend work occurs there. To use actual PostgreSQL, text analysis and retraining, install Docker and Python 3, clone/download the repository, open its root folder, and run:
 
 ```bash
 python scripts/configure_docker.py

@@ -1,0 +1,12 @@
+// Browser-only execution of the frozen forest and an explicitly simulated workflow.
+export function probability(model, inputs){
+ const x=model.features.map(k=>{const v=inputs[k];if(typeof v!=='number'||!Number.isFinite(v))throw Error('All eight health inputs must be known finite numbers.');if(k==='BMI'?v<12||v>70:k==='Age'?!Number.isInteger(v)||v<1||v>13:k==='GenHlth'?!Number.isInteger(v)||v<1||v>5:![0,1].includes(v))throw Error('Invalid '+k);return Math.fround(v)});
+ let total=0;for(const t of model.trees){let n=0;while(t.left[n]!==-1)n=x[t.feature[n]]<=t.threshold[n]?t.left[n]:t.right[n];total+=t.probability[n]}return total/model.trees.length;
+}
+export function price(model,inputs,coverage){if(!Number.isFinite(coverage)||coverage<1000||coverage>1000000||Math.abs(coverage*100-Math.round(coverage*100))>1e-7)throw Error('Coverage must be USD 1,000–1,000,000 with at most two decimal places.');const score=Math.round(probability(model,inputs)*1e6)/1e6;const band=score<model.boundaries[0]?'LOW':score<model.boundaries[1]?'MEDIUM':'HIGH';const adjustment={LOW:0,MEDIUM:.1,HIGH:.2}[band];const base=Math.round(coverage/10)/100;return {score,band,base_monthly:base,adjustment,suggested_monthly:Math.round((base*(1+adjustment)+Number.EPSILON)*100)/100}}
+export function transition(q,action,role,value={}){
+ if(action==='review'){if(!['REVIEWER','ADMIN'].includes(role))throw Error('Switch to Reviewer to review.');if(q.decision)throw Error('This proposal already has a decision.');if(!['APPROVE','MODIFY','REJECT'].includes(value.decision)||!value.reason?.trim())throw Error('Select a decision and enter a review reason.');const amount=value.decision==='MODIFY'?Number(value.amount):q.suggested_monthly;if(value.decision==='MODIFY'&&(!Number.isFinite(amount)||amount<=0||amount>1000000||Math.abs(amount*100-Math.round(amount*100))>1e-7))throw Error('Enter a positive reviewed price with at most two decimals.');Object.assign(q,{decision:value.decision,approved_monthly:value.decision==='REJECT'?null:amount,review_reason:value.reason.trim()});}
+ else if(action==='accept'){if(role!=='CUSTOMER')throw Error('Switch to Customer to accept.');if(!['APPROVE','MODIFY'].includes(q.decision))throw Error('Human approval is required first.');q.accepted=true;}
+ else if(action==='issue'){if(!['REVIEWER','ADMIN'].includes(role))throw Error('Switch to Reviewer to issue.');if(!q.accepted)throw Error('Customer acceptance is required first.');q.contract_id=q.contract_id||q.quote_id;}
+ else throw Error('Unsupported workflow action.');return q;
+}

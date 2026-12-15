@@ -1,1 +1,1 @@
-{"apiBase":"","deployment":"local-with-static-showcase","description":"GitHub Pages is a static showcase. Run the local Docker application at http://127.0.0.1:8000 for interactive workflows. No credentials belong here."}
+{"apiBase": "", "deployment": "passwordless-browser-demo-with-local-backend", "description": "GitHub Pages: browser-only simulation with exported health model. Localhost: authenticated Python API and PostgreSQL. Use ?mode=demo for local static preview."}

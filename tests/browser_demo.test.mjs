@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {probability,price,transition} from '../web/demo-engine.mjs';
+const model=JSON.parse(fs.readFileSync(new URL('../web/assets/health_forest.json',import.meta.url)));
+const cases=JSON.parse(fs.readFileSync(new URL('./browser_parity.json',import.meta.url)));
+let error=0;for(const c of cases)error=Math.max(error,Math.abs(probability(model,c.inputs)-c.expected));assert.ok(error<1e-12);
+const x={BMI:26,Age:8,GenHlth:3,PhysActivity:1,Smoker:0,HighBP:0,HighChol:0,HeartDiseaseorAttack:0};assert.equal(price(model,x,100000).suggested_monthly,100);assert.throws(()=>price(model,{...x,BMI:null},100000));assert.throws(()=>price(model,x,NaN));assert.throws(()=>price(model,{...x,Age:14},100000));
+const q={quote_id:1,suggested_monthly:100,decision:null,accepted:false};assert.throws(()=>transition(q,'issue','REVIEWER'));assert.throws(()=>transition(q,'review','CUSTOMER',{decision:'APPROVE',reason:'test'}));assert.throws(()=>transition(q,'review','REVIEWER',{decision:'MODIFY',reason:'test',amount:-5}));transition(q,'review','REVIEWER',{decision:'MODIFY',reason:'Fictional review',amount:95});assert.equal(q.suggested_monthly,100);transition(q,'accept','CUSTOMER');transition(q,'issue','REVIEWER');transition(q,'issue','REVIEWER');assert.equal(q.contract_id,1);assert.equal(q.approved_monthly,95);
+const result={status:'PASS',parity_cases:cases.length,maximum_absolute_probability_error:error,tolerance:1e-12,workflow:'Role ordering, invalid inputs, immutable proposals, reviewed amount, acceptance and idempotent issuance verified',scope:'Browser simulation and model parity; not PostgreSQL or clinical validation'};fs.writeFileSync(new URL('../docs/Browser_Demo_Verification.json',import.meta.url),JSON.stringify(result,null,2));console.log(result);

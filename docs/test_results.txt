@@ -42,6 +42,6 @@ test_22_protected_split (test_workflows.WorkflowTests.test_22_protected_split) .
 test_23_invalid_login (test_workflows.WorkflowTests.test_23_invalid_login) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 6.631s
+Ran 38 tests in 5.985s
 
 OK

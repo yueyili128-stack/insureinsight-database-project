@@ -11,6 +11,6 @@ digraph Architecture {
  ods [label="PostgreSQL ODS\n52 tables: business, lineage, audit"];
  objects [label="Persisted lake and models\nImmutable objects + integrity hashes"];
  dikw [label="DIKW and governance\nData → information → reviewed knowledge\nAccountable human action"];
- showcase [label="GitHub Pages showcase\nScreenshots, video and startup guide"];
+ showcase [label="GitHub Pages browser demo\nExported forest + simulated workflow\nBrowser storage only"];
  business -> showcase [style=dashed,label="public presentation"];business -> pages;pages -> api [label="local HTTP"];business -> local;local -> ods;api -> health;api -> ods;ods -> worker [label="job queue"];worker -> text;worker -> objects;text -> ods;health -> ods;ods -> dikw;
 }

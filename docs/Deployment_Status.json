@@ -1,7 +1,7 @@
 {
   "verified_date": "2026-12-15",
   "frontend_url": "https://yueyili128-stack.github.io/insureinsight-database-project/",
-  "pages_status": "Published successfully; source expanded in repository",
+  "pages_status": "Passwordless demo prepared; publication and UI verification tracked separately",
   "pages_run": "https://github.com/yueyili128-stack/insureinsight-database-project/actions/runs/49602164814",
   "api": "FastAPI adapter over existing ORM services; verified with actual local PostgreSQL",
   "schema_tables": 52,
@@ -10,6 +10,9 @@
   "api_public_url": null,
   "new_paid_resources_created": false,
   "online_transactions_available": false,
-  "next_action": "Run the local Docker application; use GitHub Pages for screenshots, video and project information.",
-  "delivery_mode": "Local Docker application plus GitHub Pages static showcase"
+  "next_action": "Open GitHub Pages for browser simulation; start Docker for real database and worker operations.",
+  "delivery_mode": "Passwordless browser simulation plus full local Docker application",
+  "browser_storage": "localStorage only; no cross-device synchronization",
+  "browser_model": "Exported original p3-health-v2 forest; parity-tested against Python",
+  "browser_text": "Preloaded document keyword search and recorded training evidence; no live classification/retraining"
 }

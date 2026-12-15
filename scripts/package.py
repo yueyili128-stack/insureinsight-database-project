@@ -4,7 +4,7 @@ import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT.parent/'deliverables';OUT.mkdir(exist_ok=True)
 excluded={'runtime','.git','.venv','__pycache__','.pytest_cache'}
-files=[p for p in ROOT.rglob('*') if p.is_file() and not excluded.intersection(p.relative_to(ROOT).parts) and p.name != '.env' and p != ROOT/'FILE_MANIFEST.json' and p.suffix not in {'.pyc','.log','.tmp'}]
+files=[p for p in ROOT.rglob('*') if p.is_file() and not excluded.intersection(p.relative_to(ROOT).parts) and p.name != '.env' and p != ROOT/'prior/part2/data_lake/raw/cdc_indicators.csv' and p != ROOT/'FILE_MANIFEST.json' and p.suffix not in {'.pyc','.log','.tmp'}]
 manifest={str(p.relative_to(ROOT)):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(files)}
 # Retained Part III's original manifest remains inside that prior submission.
 (ROOT/'FILE_MANIFEST.json').write_text(json.dumps(manifest,indent=2));files.append(ROOT/'FILE_MANIFEST.json')
