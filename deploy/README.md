@@ -23,3 +23,7 @@ Record the actual deployment time, quoted hourly compute/disk/IP rates and a shu
 Back up PostgreSQL plus lake-data consistently. Replace application code without deleting volumes. Before publishing a release, verify health, authenticated quote creation, review/accept/issue, download ownership checks, document analysis and review, retrieval and actual training/promotion. Deleting volumes is destructive and is not part of normal deployment or update.
 
 The repository may contain an earlier static preview. The API-backed frontend must not silently fall back to browser-local records or substitute recorded training output when the backend is offline. Report an unavailable backend clearly. A GitHub Pages URL or planned API hostname is not evidence that the backend is deployed.
+
+## Verified release status, December 15, 2026
+
+GitHub Pages publication succeeded. The local API integration suite passed 38 tests against actual PostgreSQL. Existing B2s location restrictions prevented the original VM choice, and Azure rejected the West US 2 Standard Basv2 Family request for two vCPUs. No new paid deployment resources were created, no online API hostname is claimed, and no seven-day shutdown schedule is claimed to exist. Resolve compute quota or approve another hosting plan before running the deployment. The archive bootstrap requires its immutable source URL, approved API hostname and expected SHA256 digest.

@@ -1,14 +1,15 @@
 digraph Architecture {
- graph [rankdir=TB, bgcolor=white, pad="0.3",nodesep="0.35",ranksep="0.5"];
- node [shape=box,style="rounded",fontname="Helvetica",fontsize=12]; edge [fontname="Helvetica",fontsize=10];
- subgraph cluster_business {label="Business: demonstration insurance service";customer [label="Customer\nApplication and acceptance"];reviewer [label="Reviewer\nHuman decision and issuance"];admin [label="Admin\nDocuments and model promotion"];}
- app [label="Application: Streamlit + SQLAlchemy\nRole checks, transactions, idempotency"];
+ graph [rankdir=TB, bgcolor=white, pad="0.25",nodesep="0.3",ranksep="0.4"];
+ node [shape=box,style="rounded",fontname="Helvetica",fontsize=11]; edge [fontname="Helvetica",fontsize=9];
+ business [label="Business roles\nCustomer: intake and acceptance\nReviewer: review and issuance\nAdministrator: model promotion"];
+ pages [label="Browser interface\nGitHub Pages: published\nHTTPS backend: quota approval required"];
+ api [label="Python API + SQLAlchemy\nAuthentication, ownership, transactions"];
+ local [label="Original Streamlit interface\nAvailable locally"];
  health [label="Health inference\n8-input RF + frozen simulated pricing"];
- queue [label="Background worker\nHash-based intake and durable jobs"];
- text [label="Text analysis and training\nTF-IDF / LinearSVC + validation gate"];
+ worker [label="Separate worker process\nDurable jobs, analysis and retraining"];
+ text [label="Text pipeline\nTF-IDF / LinearSVC + validation gate"];
  ods [label="PostgreSQL ODS\n52 tables: business, lineage, audit"];
- objects [label="Local data lake objects\nImmutable text and hashed models"];
- dikw [label="DIKW\nData: surveys and documents\nInformation: scores and topics\nKnowledge: reviewed insights\nWisdom: accountable human actions"];
- customer -> app;reviewer -> app;admin -> app;
- app -> health;app -> ods;app -> queue;queue -> text;text -> ods;queue -> objects;health -> ods;ods -> dikw;
+ objects [label="Persisted lake and models\nImmutable objects + integrity hashes"];
+ dikw [label="DIKW and governance\nData → information → reviewed knowledge\nAccountable human action"];
+ business -> pages;pages -> api [label="HTTPS when deployed",style=dashed];business -> local;local -> ods;api -> health;api -> ods;ods -> worker [label="job queue"];worker -> text;worker -> objects;text -> ods;health -> ods;ods -> dikw;
 }

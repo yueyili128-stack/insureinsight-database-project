@@ -9,7 +9,7 @@ manifest={str(p.relative_to(ROOT)):{'bytes':p.stat().st_size,'sha256':hashlib.sh
 # Retained Part III's original manifest remains inside that prior submission.
 (ROOT/'FILE_MANIFEST.json').write_text(json.dumps(manifest,indent=2));files.append(ROOT/'FILE_MANIFEST.json')
 path=OUT/'Li_final-project_fa26.zip'
-with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for p in sorted(files):z.write(p,'InsureInsight/'+str(p.relative_to(ROOT)))
 with zipfile.ZipFile(path) as z:
  assert z.testzip() is None

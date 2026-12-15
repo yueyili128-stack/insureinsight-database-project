@@ -8,6 +8,16 @@ Customers submit eight health indicators, receive a simulated monthly quote, and
 
 The health classifier estimates the source dataset's diabetes-status target. It does not predict general health, future disease incidence or insured loss. Pricing is an explicitly fictional rule; this application does not provide actuarially validated prices or real insurance decisions. Text analysis supports document organization and retrieval and never changes an applicant's health score or premium.
 
+## Connected web interface
+
+The public frontend is published at https://yueyili128-stack.github.io/insureinsight-database-project/. Its business features require the separately deployed Python API; GitHub Pages cannot run Python or PostgreSQL. `web/config.json` selects the API origin. An empty origin is for same-origin local review only and does not indicate an online backend.
+
+To run the browser interface locally on Linux, install `requirements.txt` and run `python scripts/run_api.py`. Choose a private application password, then open http://127.0.0.1:8000. The API reuses the existing ORM workflow and database; it does not add tables. The original Streamlit interface remains available below.
+
+For containers, configure private `.env` values and run `docker compose -f compose.fullstack.yaml up --build -d`. The API listens on loopback port 8000. PostgreSQL has no public host port, and a separate worker uses the same durable database queue and object volume. HTTPS deployment instructions are in `deploy/README.md`. No credentials are included in the public repository.
+
+The browser supports database-backed assessments, reviewed quotes, accepted policies, source-linked document retrieval, actual worker jobs and JSON/PDF quote downloads. The administrator's complete fictional case explicitly orchestrates delegated demo-customer actions and records an audit event. It is a classroom demonstration shortcut.
+
 ## Start on Linux
 
 Use Python 3.12. Run from this folder:
@@ -64,7 +74,7 @@ The isolated verification and benchmark scripts run on Linux/WSL using native Po
 - `docs/`: final report, architecture/schema diagrams and observed evidence.
 - `prior/part1`, `prior/part2`, `prior/part3`: retained final models, reports, schemas, public datasets and model artifacts. Part IV directly restores the Part III snapshot, loads its final health/text models and reuses its frozen pricing rule and validation corpus. Earlier package suffixes are retained historical filenames; the current submission is Part IV for fall 2026.
 
-No new Azure resources are provisioned by this project. Part III's recorded Azure evidence remains historical. Runtime data, passwords, logs and local database files are excluded from Git and submission. Source attribution for public datasets is retained in the previous parts' data documentation.
+No new paid Azure resources have been created. The requested West US 2 Basv2 two-core quota increase was unsuccessful, so the public frontend currently shows an explicit unavailable-backend status. The public project overview remains browsable. Part III's recorded Azure evidence remains historical. Runtime data, passwords, logs and local database files are excluded from Git and submission. Source attribution for public datasets is retained in the previous parts' data documentation.
 
 ## Operations and boundaries
 
