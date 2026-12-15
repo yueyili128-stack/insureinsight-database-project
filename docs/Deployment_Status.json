@@ -6,11 +6,10 @@
   "api": "FastAPI adapter over existing ORM services; verified with actual local PostgreSQL",
   "schema_tables": 52,
   "tests_passed": 38,
-  "cloud_status": "Blocked: West US 2 Standard Basv2 Family 2-vCPU quota request was unsuccessful; existing B2s location restrictions also prevent the planned deployment",
+  "cloud_status": "Not part of the final Part IV delivery; local execution selected by the project owner",
   "api_public_url": null,
   "new_paid_resources_created": false,
   "online_transactions_available": false,
-  "next_action": "Obtain Azure compute quota approval or explicitly approve another hosting plan; then deploy HTTPS API and set web/config.json apiBase.",
-  "approved_operation_budget_usd": 15,
-  "approved_maximum_runtime_days": 7
+  "next_action": "Run the local Docker application; use GitHub Pages for screenshots, video and project information.",
+  "delivery_mode": "Local Docker application plus GitHub Pages static showcase"
 }

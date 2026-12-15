@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "method": "Created a fictional case through the API; stopped PostgreSQL and disposed the API database engine; restarted both against the same persisted data directory; authenticated with a new session and re-read the quote.",
+  "quote_id": 21,
+  "contract_id_before": 21,
+  "contract_id_after": 21,
+  "same_policy_after_database_restart": true,
+  "boundary": "Actual native PostgreSQL restart verified; Docker Engine is not installed in the execution environment, so no Docker execution claim is made."
+}

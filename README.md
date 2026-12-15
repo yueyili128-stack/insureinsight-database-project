@@ -10,11 +10,20 @@ The health classifier estimates the source dataset's diabetes-status target. It 
 
 ## Connected web interface
 
-The public frontend is published at https://yueyili128-stack.github.io/insureinsight-database-project/. Its business features require the separately deployed Python API; GitHub Pages cannot run Python or PostgreSQL. `web/config.json` selects the API origin. An empty origin is for same-origin local review only and does not indicate an online backend.
+GitHub Pages is a static project showcase with screenshots and a screenshot workflow video: https://yueyili128-stack.github.io/insureinsight-database-project/. Interactive features run locally at http://127.0.0.1:8000. No continuously hosted API is required by this submission. GitHub Pages cannot run Python or PostgreSQL.
 
-To run the browser interface locally on Linux, install `requirements.txt` and run `python scripts/run_api.py`. Choose a private application password, then open http://127.0.0.1:8000. The API reuses the existing ORM workflow and database; it does not add tables. The original Streamlit interface remains available below.
+## Recommended local Docker startup
 
-For containers, configure private `.env` values and run `docker compose -f compose.fullstack.yaml up --build -d`. The API listens on loopback port 8000. PostgreSQL has no public host port, and a separate worker uses the same durable database queue and object volume. HTTPS deployment instructions are in `deploy/README.md`. No credentials are included in the public repository.
+Install Docker Desktop (Windows/macOS) or Docker Engine with Compose (Linux), then run from this project folder:
+
+```bash
+python scripts/configure_docker.py
+docker compose -f compose.fullstack.yaml up --build -d
+```
+
+The setup script uses Python 3 standard-library modules only, prompts privately for an application password and generates a database password. It refuses to overwrite an existing `.env`. Open http://127.0.0.1:8000 and sign in with `customer`, `customer2`, `reviewer` or `admin` using the chosen password. The first build downloads dependencies and initializes the inherited database; allow several minutes. Check readiness with `docker compose -f compose.fullstack.yaml ps` and logs with `docker compose -f compose.fullstack.yaml logs --tail=100 api worker`.
+
+The API is loopback-only, PostgreSQL has no published port, and a separate worker shares durable database and object volumes. Stop with `docker compose -f compose.fullstack.yaml down`; do not add `-v`, which deletes persisted data. Start again with `docker compose -f compose.fullstack.yaml up -d` to inspect saved records. Never commit `.env` or runtime data. See `docs/Local_Startup.md` for a review checklist and persistence verification.
 
 The browser supports database-backed assessments, reviewed quotes, accepted policies, source-linked document retrieval, actual worker jobs and JSON/PDF quote downloads. The administrator's complete fictional case explicitly orchestrates delegated demo-customer actions and records an audit event. It is a classroom demonstration shortcut.
 
@@ -62,9 +71,10 @@ Changed content under the same key creates a new immutable document version. Ide
 ```bash
 python scripts/verify.py
 python scripts/benchmark.py
+python scripts/check_persistence.py
 ```
 
-The isolated verification and benchmark scripts run on Linux/WSL using native PostgreSQL; the application also supports Windows with an external database. Tests use an isolated temporary PostgreSQL database. Evidence is in `docs/`. UI screenshot reproduction additionally needs Playwright and a compatible Chromium browser: `pip install playwright`, `playwright install chromium`, then `python scripts/capture_demo.py`. Set `CHROMIUM_PATH` only for a known local browser binary.
+The isolated verification and benchmark scripts run on Linux/WSL using native PostgreSQL; the application also supports Windows with an external database. Tests use an isolated temporary PostgreSQL database. Evidence is in `docs/`. UI screenshot reproduction additionally needs Playwright and a compatible Chromium browser: `pip install playwright`, `playwright install chromium`, then `python scripts/capture_demo.py`. The video is a labeled screenshot walkthrough; reproduce it with `python scripts/build_walkthrough.py` (requires ffmpeg). Set `CHROMIUM_PATH` only for a known local browser binary.
 
 ## Files and continuity
 
@@ -74,7 +84,7 @@ The isolated verification and benchmark scripts run on Linux/WSL using native Po
 - `docs/`: final report, architecture/schema diagrams and observed evidence.
 - `prior/part1`, `prior/part2`, `prior/part3`: retained final models, reports, schemas, public datasets and model artifacts. Part IV directly restores the Part III snapshot, loads its final health/text models and reuses its frozen pricing rule and validation corpus. Earlier package suffixes are retained historical filenames; the current submission is Part IV for fall 2026.
 
-No new paid Azure resources have been created. The requested West US 2 Basv2 two-core quota increase was unsuccessful, so the public frontend currently shows an explicit unavailable-backend status. The public project overview remains browsable. Part III's recorded Azure evidence remains historical. Runtime data, passwords, logs and local database files are excluded from Git and submission. Source attribution for public datasets is retained in the previous parts' data documentation.
+The final delivery intentionally uses local execution plus a public static showcase. No new paid Part IV Azure hosting resources were created. Part II Azure Storage and Part III recorded cloud-analysis evidence remain in `prior/`; those artifacts do not imply an online Part IV API. Runtime data, credentials and database files are excluded from Git and submission. Dataset attribution remains in the retained data documentation.
 
 ## Operations and boundaries
 

@@ -1,6 +1,6 @@
-/home/agent/.local/lib/python3.12/site-packages/platformdirs/api.py:441: RuntimeDirWarning: XDG_RUNTIME_DIR /home/agent/.local/run has mode 0755, not 0700, falling back to /tmp/runtime-1000
+/workspace/scratch/6145c9a3be0b/.venv/lib/python3.12/site-packages/platformdirs/api.py:441: RuntimeDirWarning: XDG_RUNTIME_DIR /home/agent/.local/run has mode 0755, not 0700, falling back to /tmp/runtime-1000
   return Path(self.user_runtime_dir)
-/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+/workspace/scratch/6145c9a3be0b/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 test_a01_requires_authentication (test_api.APITests.test_a01_requires_authentication) ... ok
 test_a02_bad_login (test_api.APITests.test_a02_bad_login) ... ok
@@ -42,6 +42,6 @@ test_22_protected_split (test_workflows.WorkflowTests.test_22_protected_split) .
 test_23_invalid_login (test_workflows.WorkflowTests.test_23_invalid_login) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 6.770s
+Ran 38 tests in 6.631s
 
 OK

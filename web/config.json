@@ -1,1 +1,1 @@
-{"apiBase":"","deployment":"development","description":"Empty apiBase uses the same origin. For GitHub Pages set apiBase to the approved HTTPS Python backend origin; never put credentials here."}
+{"apiBase":"","deployment":"local-with-static-showcase","description":"GitHub Pages is a static showcase. Run the local Docker application at http://127.0.0.1:8000 for interactive workflows. No credentials belong here."}

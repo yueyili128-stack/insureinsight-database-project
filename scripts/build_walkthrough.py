@@ -1,0 +1,10 @@
+"""Assemble an explicitly labeled screenshot walkthrough; requires Pillow and ffmpeg."""
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+import subprocess
+r=Path(__file__).resolve().parents[1];out=r/'runtime/video_frames';out.mkdir(exist_ok=True)
+slides=[('01_application.png','1. Enter fictional health indicators','Customer provides eight health inputs and coverage.'),('02_assessment_quote.png','2. Assess and propose a simulated quote','A saved model score and versioned pricing rule produce the proposal.'),('03_review.png','3. Human review','Reviewer approves or modifies the proposal with a reason.'),('04_acceptance.png','4. Customer acceptance','Only the owning customer can accept a reviewed quote.'),('05_policy.png','5. Atomic policy issuance','Contract, benefit, parties and premium are committed to PostgreSQL.'),('07_document_search.png','6. Review and retrieve business documents','Document text is classified by a separate worker and reviewed before retrieval.'),('09_model_deployment.png','7. Governed text-model retraining','Verified labels train a candidate; validation precedes administrator promotion.')]
+f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',25);small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',18)
+for i,(file,title,caption) in enumerate(slides):
+ canvas=Image.new('RGB',(1440,1050),'white');d=ImageDraw.Draw(canvas);d.text((35,20),'InsureInsight — Actual local execution screenshots',font=f,fill='black');d.text((35,60),title,font=f,fill='black');im=Image.open(r/'docs/screenshots'/file).convert('RGB');im.thumbnail((1380,800));canvas.paste(im,((1440-im.width)//2,110));d.text((35,940),caption,font=small,fill='black');d.text((35,980),'Screenshot walkthrough · Fictional data · No online backend',font=small,fill='black');canvas.save(out/f'{i:02d}.png')
+subprocess.run(['ffmpeg','-y','-framerate','1/9','-i',str(out/'%02d.png'),'-c:v','libx264','-preset','fast','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(r/'web/assets/Local_Workflow_Demo.mp4')],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

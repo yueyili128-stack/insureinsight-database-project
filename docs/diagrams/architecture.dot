@@ -2,7 +2,7 @@ digraph Architecture {
  graph [rankdir=TB, bgcolor=white, pad="0.25",nodesep="0.3",ranksep="0.4"];
  node [shape=box,style="rounded",fontname="Helvetica",fontsize=11]; edge [fontname="Helvetica",fontsize=9];
  business [label="Business roles\nCustomer: intake and acceptance\nReviewer: review and issuance\nAdministrator: model promotion"];
- pages [label="Browser interface\nGitHub Pages: published\nHTTPS backend: quota approval required"];
+ pages [label="Local browser interface\nPython API at localhost:8000"];
  api [label="Python API + SQLAlchemy\nAuthentication, ownership, transactions"];
  local [label="Original Streamlit interface\nAvailable locally"];
  health [label="Health inference\n8-input RF + frozen simulated pricing"];
@@ -11,5 +11,6 @@ digraph Architecture {
  ods [label="PostgreSQL ODS\n52 tables: business, lineage, audit"];
  objects [label="Persisted lake and models\nImmutable objects + integrity hashes"];
  dikw [label="DIKW and governance\nData → information → reviewed knowledge\nAccountable human action"];
- business -> pages;pages -> api [label="HTTPS when deployed",style=dashed];business -> local;local -> ods;api -> health;api -> ods;ods -> worker [label="job queue"];worker -> text;worker -> objects;text -> ods;health -> ods;ods -> dikw;
+ showcase [label="GitHub Pages showcase\nScreenshots, video and startup guide"];
+ business -> showcase [style=dashed,label="public presentation"];business -> pages;pages -> api [label="local HTTP"];business -> local;local -> ods;api -> health;api -> ods;ods -> worker [label="job queue"];worker -> text;worker -> objects;text -> ods;health -> ods;ods -> dikw;
 }
