@@ -1,0 +1,29 @@
+Part I entity,Part II representation,Continuity
+Account,Account,Preserved identity and business role; attributes or references refined where documented.
+BillingAccount,BillingAccount,Preserved identity and business role; attributes or references refined where documented.
+AccountBilling,AccountBilling,Preserved identity and business role; attributes or references refined where documented.
+AccountRelation,AccountRelation,Preserved identity and business role; attributes or references refined where documented.
+AccountAdmin,AccountAdmin,Preserved identity and business role; attributes or references refined where documented.
+AccountAdminAssignment,AccountAdminAssignment,Preserved identity and business role; attributes or references refined where documented.
+AccountMember,AccountMember,Preserved identity and business role; attributes or references refined where documented.
+AccountAlias,AccountAlias,Preserved identity and business role; attributes or references refined where documented.
+Associate,Associate,Preserved identity and business role; attributes or references refined where documented.
+WritingNumber,WritingNumber,Preserved identity and business role; attributes or references refined where documented.
+License,License + LicenseWritingNumber,Preserved identity and business role; attributes or references refined where documented.
+ManagerContract,ManagerContract,Preserved identity and business role; attributes or references refined where documented.
+AccountAssociate,AccountAssociate,Preserved identity and business role; attributes or references refined where documented.
+AssociateRelation,AssociateRelation,Preserved identity and business role; attributes or references refined where documented.
+Customer,Customer,Preserved identity and business role; attributes or references refined where documented.
+CustomerRelation,CustomerRelation,Preserved identity and business role; attributes or references refined where documented.
+ContractParty,ContractParty,Preserved identity and business role; attributes or references refined where documented.
+BenefitParty,BenefitParty,Preserved identity and business role; attributes or references refined where documented.
+CommissionInheritance,CommissionInheritance,Preserved identity and business role; attributes or references refined where documented.
+ProductPlan,ProductPlan,Preserved identity and business role; attributes or references refined where documented.
+Contract,Contract,Preserved identity and business role; attributes or references refined where documented.
+ContractBenefit,ContractBenefit + ProductRider,Preserved identity and business role; attributes or references refined where documented.
+ContractPremium,ContractPremium,Preserved identity and business role; attributes or references refined where documented.
+Commission,Commission,Preserved identity and business role; attributes or references refined where documented.
+ProductionCredit,ProductionCredit + GeographicPosition + GeographicNode,Preserved identity and business role; attributes or references refined where documented.
+PatientHealthSurvey,PatientHealthSurvey + SurveyDocument + LakeObject,Preserved identity and business role; attributes or references refined where documented.
+ChronicDiseaseRecord,ChronicDiseaseRecord,Preserved identity and business role; attributes or references refined where documented.
+HealthAssessment,HealthAssessment + ModelVersion,Preserved identity and business role; attributes or references refined where documented.

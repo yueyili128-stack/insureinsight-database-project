@@ -1,0 +1,2810 @@
+{
+  "entities": {
+    "Account": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "postal_address",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "tax_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "company_code",
+        "account_id"
+      ],
+      "alternate_keys": [
+        [
+          "company_code",
+          "account_name",
+          "postal_address"
+        ]
+      ],
+      "purpose": "Employer or group purchasing insurance.",
+      "rules": "PK is (company_code, account_id). A normalized company/name/postal-address alternate key rejects a duplicate within the same company. PostalAddress contains the complete mailing address including city, state and ZIP.",
+      "checks": []
+    },
+    "BillingAccount": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "billing_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "billing_address",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "contact_email",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "Reusable billing destination, PO box or paperwork processor.",
+      "rules": "",
+      "checks": []
+    },
+    "AccountBilling": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "billing_account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "line_of_business",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "employee_class",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "account_company_code",
+          "account_id",
+          "billing_account_id",
+          "line_of_business",
+          "employee_class",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Dated account-to-billing assignment for a product and employee class.",
+      "rules": "No overlapping primary route for the same account, line of business and employee class. ALL must not overlap separate SALARIED and HOURLY primary routes.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "AccountRelation": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "child_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "child_account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "master_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "master_account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "relationship_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "child_company_code",
+          "child_account_id",
+          "master_company_code",
+          "master_account_id",
+          "relationship_type",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Typed directed link to a master account, such as GROUP_MASTER or FLEX_MASTER.",
+      "rules": "No self link. Hierarchical relation types must be acyclic. Different relationship types may point to different masters.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "(child_company_code, child_account_id) <> (master_company_code, master_account_id)"
+      ]
+    },
+    "AccountAdmin": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "admin_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "specialty",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "Administrator master; a specialist may serve several accounts.",
+      "rules": "",
+      "checks": []
+    },
+    "AccountAdminAssignment": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "admin_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "line_of_business",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "account_company_code",
+          "account_id",
+          "admin_id",
+          "role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Product-scoped or general administrator assignment to an account.",
+      "rules": "",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "AccountMember": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "employment_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "account_company_code",
+          "account_id",
+          "customer_id",
+          "effective_start"
+        ]
+      ],
+      "purpose": "One employment or membership episode.",
+      "rules": "Keep at least 13 months of history and older referenced episodes. No duplicate overlapping episodes for the same account and customer; different employers may overlap. Rehire creates a new episode.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "AccountAlias": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "source_system",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source_record_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source_version",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "original_record",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "review_status",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "source_system",
+          "source_record_key",
+          "source_version"
+        ]
+      ],
+      "purpose": "Immutable original source record retained after account consolidation.",
+      "rules": "Retain original record values, including distinct duplicates. Repeated delivery of the same source version is idempotent. Source system is not synonymous with CompanyCode.",
+      "checks": []
+    },
+    "Associate": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "associate_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "Insurance sales associate. Names and birth dates are not identity keys.",
+      "rules": "",
+      "checks": []
+    },
+    "WritingNumber": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "writing_number",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "issue_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "company_code",
+          "writing_number",
+          "issue_date"
+        ]
+      ],
+      "purpose": "Company-issued writing identity belonging to one associate.",
+      "rules": "",
+      "checks": []
+    },
+    "License": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "license_state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "license_number",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "line_of_business",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "issue_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "expiry_date",
+          "type": "date",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "associate_id",
+          "license_state",
+          "license_number",
+          "line_of_business",
+          "issue_date"
+        ]
+      ],
+      "purpose": "State and product license authorization for a writing number.",
+      "rules": "One state/product license version belongs to an Associate. Store legal facts once. Authorization must link a writing number of the same Associate and lie within the legal validity interval.",
+      "checks": [
+        "expiry_date >= issue_date"
+      ]
+    },
+    "ManagerContract": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "writing_number_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "sit_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "parent_manager_contract_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "writing_number_id",
+          "sit_code",
+          "role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Versioned SitCode and its contractual upline.",
+      "rules": "SitCode 0 is the formal commission chain; another SitCode may have different uplines. Parent links are acyclic and dated. Preserve chain versions rather than overwrite historical rows.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "parent_manager_contract_id IS NULL OR parent_manager_contract_id <> id"
+      ]
+    },
+    "AccountAssociate": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "account_company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "manager_contract_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "service_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "account_company_code",
+          "account_id",
+          "manager_contract_id",
+          "service_role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Account assignment using a particular SitCode and service role.",
+      "rules": "Roles include ORIGINAL_SERVICING, SERVICING, ASSISTING and BROKER. Different roles may coexist.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "AssociateRelation": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "from_associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "to_associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "relationship_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "from_associate_id",
+          "to_associate_id",
+          "relationship_type",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Directed broker or recruiter relationship between associates.",
+      "rules": "BROKER and RECRUITER are distinct relationship types; no self relation.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "from_associate_id <> to_associate_id"
+      ]
+    },
+    "Customer": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "party_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "postal_address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "date_of_birth",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "sex",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "Individual, organization or trust that participates in insurance.",
+      "rules": "party_type is PERSON, ORGANIZATION or TRUST. A trust need not have a personal name or birth date. PERSON, ORGANIZATION and TRUST are allowed. Birth date and sex are nullable; health surveys require PERSON. Names and birth dates are not identity keys.",
+      "checks": [
+        "party_type IN ('PERSON','ORGANIZATION','TRUST')"
+      ]
+    },
+    "CustomerRelation": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "from_customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "to_customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "relationship_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "from_customer_id",
+          "to_customer_id",
+          "relationship_type",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Typed family, trustee or other customer-to-customer relationship.",
+      "rules": "Document direction, for example parent to child. Family membership alone does not grant insurance coverage.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "from_customer_id <> to_customer_id"
+      ]
+    },
+    "ContractParty": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "contract_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "party_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "contract_id",
+          "customer_id",
+          "party_role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Contract-level OWNER or PAYER role.",
+      "rules": "An active contract must have an owner and payer. One customer may hold several roles; owner and payer may be different customers.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "BenefitParty": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "benefit_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "party_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "beneficiary_class",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "share_percent",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "benefit_id",
+          "customer_id",
+          "party_role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Benefit-level INSURED, BENEFICIARY or PARTICIPANT role.",
+      "rules": "Beneficiary shares total 100 percent per benefit and beneficiary class when specified. Health insured parties are not automatically death-benefit beneficiaries.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "share_percent IS NULL OR share_percent BETWEEN 0 AND 100"
+      ]
+    },
+    "CommissionInheritance": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "deceased_associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "beneficiary_customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "share_percent",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "authority_reference",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "deceased_associate_id",
+          "beneficiary_customer_id",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Customer entitlement to a deceased associate commission stream.",
+      "rules": "Active shares total 100 percent per deceased associate. Inheritance changes payment recipients, not historical sales or production credit.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "share_percent > 0 AND share_percent <= 100"
+      ]
+    },
+    "ProductPlan": {
+      "group": "Contract",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "line_of_business",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "series_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "plan_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "plan_name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "line_of_business",
+          "series_name",
+          "plan_code"
+        ]
+      ],
+      "purpose": "Product plan with its line of business and series identifiers.",
+      "rules": "Product and series lookup entities are folded into the plan. LineOfBusiness uses LIFE, AH, FSA or another controlled source code. Do not treat LineOfBusiness as a unique plan identifier.",
+      "checks": []
+    },
+    "Contract": {
+      "group": "Contract",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "plan_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "origin_membership_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "contract_number",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "company_code",
+          "contract_number"
+        ]
+      ],
+      "purpose": "Stable policy or agreement identity.",
+      "rules": "When account_id is populated, (company_code, account_id) references Account. For an individual policy, account_id is null while company_code remains populated. Historical employment ending does not terminate a contract. Active contracts require benefits, owner and payer.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "ContractBenefit": {
+      "group": "Contract",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "contract_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "benefit_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "benefit_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "rider_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "coverage_amount",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "contract_id",
+          "benefit_code",
+          "effective_start"
+        ]
+      ],
+      "purpose": "One base or rider coverage instance within a contract.",
+      "rules": "Base coverage has no rider name. A named rider must be offered by the contract plan. Rider lookup metadata is outside this compact model. Distinct benefit instances cover different people; BenefitParty selects the covered customer.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "ContractPremium": {
+      "group": "Contract",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "benefit_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "selling_manager_contract_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "premium_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "sale_state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "annualized_premium",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "application_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "benefit_id",
+          "premium_code",
+          "effective_start"
+        ]
+      ],
+      "purpose": "One premium component or effective version for a benefit, with its original selling SitCode.",
+      "rules": "Do not sum superseded versions with current versions. AnnualizedPremium is a premium amount, not a cash receipt. New family coverage has its own premium and selling attribution. Validate a license for sale_state and product on application_date and require writing-company compatibility with the contract.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "annualized_premium >= 0"
+      ]
+    },
+    "Commission": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "premium_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "manager_contract_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "allocation_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "commission_rate",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "commission_amount",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "premium_id",
+          "manager_contract_id",
+          "allocation_role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Writer or upline commission entitlement for a premium.",
+      "rules": "allocation_role is WRITER or UPLINE. Reference the historical SitCode chain used for the premium. Upline rates do not need to total 100 percent.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start",
+        "commission_rate BETWEEN 0 AND 1",
+        "commission_amount >= 0"
+      ]
+    },
+    "ProductionCredit": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "premium_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "geographic_position_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "credit_amount",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "Dated geographical credit allocation with credited associate and hierarchy snapshot.",
+      "rules": "One premium credit allocation references a dated geographic position; geography is independent of the commission SitCode. Preserve prior assignments and allocations.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "PatientHealthSurvey": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "surveyed_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "age_at_survey",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "sex_at_survey",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "smoking_status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "alcohol_level",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "diet_quality",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "exercise_hours",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "stress_level",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "sleep_hours",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "bmi",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "physically_active",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "smoked_100_lifetime",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "age_band_code",
+          "type": "integer",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "One dated lifestyle survey submitted by an individual customer.",
+      "rules": "One PERSON survey snapshot. Age may be exact or source-coded band, never a fabricated midpoint. Current smoking is distinct from lifetime 100-cigarette history; activity indicator is distinct from weekly hours. Unknown quantities stay NULL; health narratives are SurveyDocument objects. No survey overwrite.",
+      "checks": [
+        "age_at_survey IS NULL OR age_at_survey BETWEEN 0 AND 120",
+        "age_band_code IS NULL OR age_band_code BETWEEN 1 AND 13",
+        "NOT (age_at_survey IS NOT NULL AND age_band_code IS NOT NULL)",
+        "exercise_hours IS NULL OR exercise_hours BETWEEN 0 AND 168",
+        "sleep_hours IS NULL OR sleep_hours BETWEEN 0 AND 24",
+        "bmi IS NULL OR bmi > 0"
+      ]
+    },
+    "ChronicDiseaseRecord": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "observed_on",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "condition_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "condition_status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source_reference",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "customer_id",
+          "condition_code",
+          "observed_on",
+          "source_reference"
+        ]
+      ],
+      "purpose": "A source-backed condition observation for one customer at a particular date.",
+      "rules": "condition_status is PRESENT, ABSENT or UNKNOWN. ABSENT requires explicit evidence from a defined assessment; missing records are not negative labels. For a target condition, select observations at or before survey time within a documented window. Exclude unknown outcomes; never use later diagnoses as concurrent labels. Health outcomes remain separate from predictions.",
+      "checks": [
+        "condition_status IN ('PRESENT','ABSENT','UNKNOWN')"
+      ]
+    },
+    "HealthAssessment": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "survey_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "model_version_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "probability",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "risk_tier",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "assessed_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "An immutable model output for one survey and a specified condition.",
+      "rules": "Append immutable outputs for a survey and model version. Probability in [0,1]; tier must use the referenced target and thresholds. Outputs are not diagnoses, future incidence or automatic insurance pricing.",
+      "checks": [
+        "probability BETWEEN 0 AND 1"
+      ]
+    },
+    "Company": {
+      "group": "Account",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "company_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "company_code"
+        ]
+      ],
+      "purpose": "CompanyCode namespace for account and writing identities.",
+      "rules": "CompanyCode values identify legal company scopes, not ETL source systems.",
+      "checks": []
+    },
+    "LicenseWritingNumber": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "license_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "writing_number_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "license_id",
+          "writing_number_id",
+          "effective_start"
+        ]
+      ],
+      "purpose": "Dated M:N license-to-writing-number authorization.",
+      "rules": "Validate matching Associate and legal validity in a transaction.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "GeographicNode": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "node_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "node_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "node_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "parent_node_id",
+          "type": "integer",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "node_code"
+        ]
+      ],
+      "purpose": "Stable geographic reporting unit.",
+      "rules": "Parent links must be acyclic. Reorganization creates new unit identities so historic assignments retain the old hierarchy.",
+      "checks": [
+        "parent_node_id IS NULL OR parent_node_id <> id"
+      ]
+    },
+    "GeographicPosition": {
+      "group": "Associate",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "associate_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "geographic_node_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "position_role",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "effective_start",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "effective_end",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "associate_id",
+          "geographic_node_id",
+          "position_role",
+          "effective_start"
+        ]
+      ],
+      "purpose": "One dated associate position in the independent production hierarchy.",
+      "rules": "New versions retain old positions; no automatic link to side-deal commission chains.",
+      "checks": [
+        "effective_end IS NULL OR effective_end > effective_start"
+      ]
+    },
+    "ProductRider": {
+      "group": "Contract",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "plan_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "rider_code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "rider_name",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "plan_id",
+          "rider_code"
+        ]
+      ],
+      "purpose": "Rider offered under a product plan.",
+      "rules": "A benefit rider must belong to the same plan as its contract.",
+      "checks": []
+    },
+    "ModelVersion": {
+      "group": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "model_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "version_tag",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "target_definition",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "feature_schema",
+          "type": "json",
+          "nullable": false
+        },
+        {
+          "name": "thresholds",
+          "type": "json",
+          "nullable": false
+        },
+        {
+          "name": "artifact_object_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "training_manifest",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "model_name",
+          "version_tag"
+        ]
+      ],
+      "purpose": "Immutable model and preprocessing metadata for future assessments.",
+      "rules": "No trained model is published in Part II. READY requires a registered immutable artifact; thresholds and target are versioned.",
+      "checks": [
+        "status IN ('PLANNED','READY','RETIRED')",
+        "status <> 'READY' OR artifact_object_id IS NOT NULL"
+      ]
+    },
+    "DataSource": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "source_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "publisher",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "rights_statement",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "data_class",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "source_key"
+        ]
+      ],
+      "purpose": "Dataset or document source, license and semantic identity.",
+      "rules": "Keep public research datasets separate from synthetic operational customers.",
+      "checks": []
+    },
+    "IngestionRun": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "pipeline_version",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "error_summary",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [],
+      "purpose": "One auditable ingestion execution.",
+      "rules": "A run can complete only after checksum and schema validation; invalid objects are quarantined.",
+      "checks": [
+        "status IN ('RUNNING','SUCCEEDED','FAILED')",
+        "completed_at IS NULL OR completed_at >= started_at"
+      ]
+    },
+    "LakeObject": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "source_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "object_key",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "layer",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "mime_type",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "byte_size",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "retrieved_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "parent_object_id",
+          "type": "integer",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "object_key",
+          "sha256"
+        ]
+      ],
+      "purpose": "Immutable raw or derived object registered in the data lake.",
+      "rules": "Cloud location is deployment configuration, not embedded credentials. object_key is a safe relative key; derive object location from deployment metadata. Same content may retain separate source/object identities.",
+      "checks": [
+        "layer IN ('raw','curated','model')",
+        "byte_size >= 0",
+        "sha256 ~ '^[0-9a-f]{64}$'",
+        "object_key !~ '(^/|(^|/)\\.\\.(/|$))'"
+      ]
+    },
+    "PlanDocument": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "plan_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "document_role",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "plan_id",
+          "object_id",
+          "document_role"
+        ]
+      ],
+      "purpose": "M:N link from product plans to public knowledge documents.",
+      "rules": "A shared knowledge document is not evidence of an individual diagnosis.",
+      "checks": []
+    },
+    "SurveyDocument": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "survey_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "document_role",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "survey_id",
+          "object_id",
+          "document_role"
+        ]
+      ],
+      "purpose": "M:N link from operational survey snapshots to supporting documents.",
+      "rules": "Only authorized documents may be linked to a customer survey. Public guidance is supporting knowledge, not a personal medical record.",
+      "checks": []
+    },
+    "ExternalObservation": {
+      "group": "Integration",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "source_row",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "target_scheme",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "label_raw",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "features",
+          "type": "json",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "alternate_keys": [
+        [
+          "object_id",
+          "source_row"
+        ]
+      ],
+      "purpose": "Research observation addressed by source object and row, without fabricated customer identity.",
+      "rules": "JSONB is a source-specific staging payload, not an EAV replacement for operational insurance tables. Do not pool incompatible label schemes or manufacture links to customers.",
+      "checks": [
+        "source_row >= 2",
+        "target_scheme IN ('CDC_PREDIABETES_OR_DIABETES','EARLY_DIABETES_CLASS')"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "child": "AccountBilling",
+      "columns": [
+        "account_company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountBilling",
+      "columns": [
+        "billing_account_id"
+      ],
+      "parent": "BillingAccount",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "AccountRelation",
+      "columns": [
+        "child_company_code",
+        "child_account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountRelation",
+      "columns": [
+        "master_company_code",
+        "master_account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountAdminAssignment",
+      "columns": [
+        "account_company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountAdminAssignment",
+      "columns": [
+        "admin_id"
+      ],
+      "parent": "AccountAdmin",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "AccountMember",
+      "columns": [
+        "account_company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountMember",
+      "columns": [
+        "customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "AccountAlias",
+      "columns": [
+        "account_company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "WritingNumber",
+      "columns": [
+        "associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ManagerContract",
+      "columns": [
+        "writing_number_id"
+      ],
+      "parent": "WritingNumber",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ManagerContract",
+      "columns": [
+        "parent_manager_contract_id"
+      ],
+      "parent": "ManagerContract",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "AccountAssociate",
+      "columns": [
+        "account_company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": false,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "AccountAssociate",
+      "columns": [
+        "manager_contract_id"
+      ],
+      "parent": "ManagerContract",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "AssociateRelation",
+      "columns": [
+        "from_associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "AssociateRelation",
+      "columns": [
+        "to_associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "CustomerRelation",
+      "columns": [
+        "from_customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "CustomerRelation",
+      "columns": [
+        "to_customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ContractParty",
+      "columns": [
+        "contract_id"
+      ],
+      "parent": "Contract",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ContractParty",
+      "columns": [
+        "customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "BenefitParty",
+      "columns": [
+        "benefit_id"
+      ],
+      "parent": "ContractBenefit",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "BenefitParty",
+      "columns": [
+        "customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "CommissionInheritance",
+      "columns": [
+        "deceased_associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "CommissionInheritance",
+      "columns": [
+        "beneficiary_customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Contract",
+      "columns": [
+        "company_code",
+        "account_id"
+      ],
+      "parent": "Account",
+      "target": [
+        "company_code",
+        "account_id"
+      ],
+      "optional": true,
+      "identifying": false,
+      "match": "SIMPLE for individual Contract; otherwise both components required"
+    },
+    {
+      "child": "Contract",
+      "columns": [
+        "plan_id"
+      ],
+      "parent": "ProductPlan",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Contract",
+      "columns": [
+        "origin_membership_id"
+      ],
+      "parent": "AccountMember",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "ContractBenefit",
+      "columns": [
+        "contract_id"
+      ],
+      "parent": "Contract",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ContractPremium",
+      "columns": [
+        "benefit_id"
+      ],
+      "parent": "ContractBenefit",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ContractPremium",
+      "columns": [
+        "selling_manager_contract_id"
+      ],
+      "parent": "ManagerContract",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Commission",
+      "columns": [
+        "premium_id"
+      ],
+      "parent": "ContractPremium",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Commission",
+      "columns": [
+        "manager_contract_id"
+      ],
+      "parent": "ManagerContract",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ProductionCredit",
+      "columns": [
+        "premium_id"
+      ],
+      "parent": "ContractPremium",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "PatientHealthSurvey",
+      "columns": [
+        "customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ChronicDiseaseRecord",
+      "columns": [
+        "customer_id"
+      ],
+      "parent": "Customer",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "HealthAssessment",
+      "columns": [
+        "survey_id"
+      ],
+      "parent": "PatientHealthSurvey",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Account",
+      "columns": [
+        "company_code"
+      ],
+      "parent": "Company",
+      "target": [
+        "company_code"
+      ],
+      "optional": false,
+      "identifying": true
+    },
+    {
+      "child": "WritingNumber",
+      "columns": [
+        "company_code"
+      ],
+      "parent": "Company",
+      "target": [
+        "company_code"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "Contract",
+      "columns": [
+        "company_code"
+      ],
+      "parent": "Company",
+      "target": [
+        "company_code"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "License",
+      "columns": [
+        "associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "LicenseWritingNumber",
+      "columns": [
+        "license_id"
+      ],
+      "parent": "License",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "LicenseWritingNumber",
+      "columns": [
+        "writing_number_id"
+      ],
+      "parent": "WritingNumber",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "GeographicNode",
+      "columns": [
+        "parent_node_id"
+      ],
+      "parent": "GeographicNode",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "GeographicPosition",
+      "columns": [
+        "associate_id"
+      ],
+      "parent": "Associate",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "GeographicPosition",
+      "columns": [
+        "geographic_node_id"
+      ],
+      "parent": "GeographicNode",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ProductionCredit",
+      "columns": [
+        "geographic_position_id"
+      ],
+      "parent": "GeographicPosition",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ProductRider",
+      "columns": [
+        "plan_id"
+      ],
+      "parent": "ProductPlan",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ContractBenefit",
+      "columns": [
+        "rider_id"
+      ],
+      "parent": "ProductRider",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "HealthAssessment",
+      "columns": [
+        "model_version_id"
+      ],
+      "parent": "ModelVersion",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "LakeObject",
+      "columns": [
+        "source_id"
+      ],
+      "parent": "DataSource",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "LakeObject",
+      "columns": [
+        "run_id"
+      ],
+      "parent": "IngestionRun",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "LakeObject",
+      "columns": [
+        "parent_object_id"
+      ],
+      "parent": "LakeObject",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "ModelVersion",
+      "columns": [
+        "artifact_object_id"
+      ],
+      "parent": "LakeObject",
+      "target": [
+        "id"
+      ],
+      "optional": true,
+      "identifying": false
+    },
+    {
+      "child": "PlanDocument",
+      "columns": [
+        "plan_id"
+      ],
+      "parent": "ProductPlan",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "PlanDocument",
+      "columns": [
+        "object_id"
+      ],
+      "parent": "LakeObject",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "SurveyDocument",
+      "columns": [
+        "survey_id"
+      ],
+      "parent": "PatientHealthSurvey",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "SurveyDocument",
+      "columns": [
+        "object_id"
+      ],
+      "parent": "LakeObject",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    },
+    {
+      "child": "ExternalObservation",
+      "columns": [
+        "object_id"
+      ],
+      "parent": "LakeObject",
+      "target": [
+        "id"
+      ],
+      "optional": false,
+      "identifying": false
+    }
+  ]
+}

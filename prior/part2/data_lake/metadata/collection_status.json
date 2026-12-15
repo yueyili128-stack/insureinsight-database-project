@@ -1,0 +1,13 @@
+{
+  "collected_at": "2026-11-16T15:20:08.645022+00:00",
+  "actual_sources": 5,
+  "cdc_rows": 253680,
+  "cdc_curated_rows": 5000,
+  "early_diabetes_rows": 520,
+  "actual_unstructured_documents": 2,
+  "cloud_status": "VERIFIED",
+  "model_training": "NOT_PERFORMED_PART_II",
+  "cloud_verified_at": "2026-11-16T16:06:13.814599+00:00",
+  "cloud_verified_objects": 10,
+  "cloud_receipt": "evidence/cloud_deployment.json"
+}

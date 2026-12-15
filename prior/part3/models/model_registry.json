@@ -1,0 +1,32 @@
+[
+  {
+    "name": "text_cloud_refit",
+    "version": "p3-cloud-v1",
+    "artifact": "models/cloud_text_model.joblib",
+    "sha256": "698d9841de4480aa9ea1839bd6be709a9b7f7b179e2d76af4fe49c20db682a98",
+    "task": "Medical abstract topic classification",
+    "metrics": "results/Evaluation.json",
+    "scope": "Cloud refit on cleaned source training partition; separate from local validation study",
+    "sklearn_version": "1.5.2"
+  },
+  {
+    "name": "text",
+    "version": "p3-v1",
+    "selected": "linear_svm",
+    "sha256": "4eafca5277573a7d8003f43b7159bebdaa66aa80a627d92e664cc59240d5441d",
+    "artifact": "models/text_classifier.joblib",
+    "task": "Medical abstract topic classification",
+    "metrics": "results/Evaluation.json",
+    "scope": "Academic experiment; not approved for clinical or actuarial decisions"
+  },
+  {
+    "name": "health",
+    "version": "p3-health-v2",
+    "selected": "eight_random_forest",
+    "sha256": "05bee151ecedd8b0671fde7ff235ce3f090119b5cc86da409a8fd543aab30ded",
+    "artifact": "models/health_classifier.joblib",
+    "task": "Concurrent prediabetes OR diabetes classification",
+    "metrics": "results/Evaluation.json",
+    "scope": "Academic experiment; not approved for clinical or actuarial decisions"
+  }
+]

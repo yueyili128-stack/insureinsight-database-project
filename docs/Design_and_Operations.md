@@ -1,0 +1,51 @@
+# Design and operations
+
+## Continuity and scope
+
+Part I defines Account, Associate, Contract and Customer with Product as supporting reference data. Part II connects those entities to health surveys, document/object lineage, assessments and proposed quotes. Part III supplies the deployed relational snapshot, final eight-feature health classifier, independently trained medical-text classifier, frozen simulated pricing and previous Azure batch evidence. Part IV restores that exact snapshot and adds six tables without replacing original business entities. All 52 tables are mapped to SQLAlchemy classes; services use ORM instances for transactional writes and explicit joined ORM selects for reads.
+
+Product is retained because an application and policy must identify what is insured. Account and Associate remain in the inherited model even though the local customer workflow is an individual-policy demonstration. Issuance uses the retained demonstration company and selling context; license eligibility, commissions, billing settlement and real underwriting are outside the implemented workflow.
+
+## Application use cases and invariants
+
+A customer can submit valid source-compatible health inputs, inspect only their proposals, accept an approved proposal and inspect issued policies. A reviewer can inspect proposals and documents, approve/modify/reject a quote with a reason and issue an accepted policy. An administrator additionally promotes/rolls back validated text models and views audit history. Every service checks the principal's active database account. User IDs and role choices are not accepted from form fields.
+
+The health input order is BMI, PhysActivity, Smoker, Age, HighBP, HighChol, HeartDiseaseorAttack, GenHlth. Unknown values stop inference. Age and general health are source-coded ordinal categories. Income and sex are not predictors. The score estimates concurrent prediabetes or diabetes in the public source population, not a future event or personalized medical diagnosis. The eight-input Part III model and its pricing bands stay frozen in Part IV.
+
+The pricing demonstration uses USD 100 monthly per USD 100,000 coverage, multiplied by 1.00, 1.10 or 1.20 using the retained SIM-2026-H2 bands. These are artificial classroom choices. A reviewer may choose a different valid amount; the original model suggestion is retained. Customer acceptance follows review. Issuance creates Contract, ContractBenefit, three ContractParty roles, ContractPremium, ApplicationEvent and AuditEvent atomically. Premium annualization is reviewed monthly amount times twelve. Quote row locks plus uniqueness constraints prevent duplicate concurrent issuance. Failures roll back the business transaction.
+
+## Continuous document processing
+
+Text arrives from the authorized interface or the local inbox watcher. Content hashes detect duplicates and changes. Object files are immutable; document versions retain source notes, uploader, review status, model version and analysis linkage. Database jobs survive an application restart. Workers claim one queued job using FOR UPDATE SKIP LOCKED. Processing failures mark jobs failed and preserve the active model; jobs older than fifteen minutes are marked failed rather than silently retried forever. A privileged operator can inspect the failure and submit a corrected input.
+
+TF-IDF plus LinearSVC predicts one of five medical-abstract classes. It produces class decisions, not calibrated probabilities; confidence is stored as NULL. Separate keyword rules propose business topics. A human must confirm topics before retrieval. Search returns source-linked excerpts from approved latest versions only. This is information retrieval, not generated medical advice. Document classification writes to the relational DocumentAnalysis table and thereby demonstrates unstructured-to-ODS integration. It never modifies a customer's health indicators or premium.
+
+Five distinct current approved documents with verified labels across at least two classes trigger one training job automatically. The job freezes document IDs, dataset digest and the baseline model ID. Duplicate original training examples are excluded and overlap with protected validation/test text is rejected. The candidate trains on the original 5,991 training rows plus new labels. Its macro F1 is compared to the active model on the fixed 1,498-row validation partition; degradation over 0.02 rejects it. The official final test is never used to select deployment. A passing candidate is registered and awaits explicit administrator promotion. Rollback changes the deployment pointer to a previously validated version. Synthetic integration labels establish software operation only; they do not demonstrate improvement in clinical performance. Repeated validation selection can overfit, and independent external validation remains necessary.
+
+## Reference architecture
+
+Business: customers seek illustrative quotes, reviewers retain decision authority, and administrators curate content. Success criteria are complete auditable workflows, correct transaction behavior, traceable documents and reproducible evaluation rather than real pricing accuracy.
+
+Application: Streamlit handles forms and session state. SQLAlchemy services enforce authorization and transactions. A background worker processes a PostgreSQL queue and object intake. The model registry and deployment pointer separate immutable artifacts from an active version. These components form the framework for planning, delivering and operating the solution.
+
+DIKW: data consists of public datasets, synthetic inputs and versioned documents. Information consists of persisted health scores, document topics and proposed prices. Knowledge consists of reviewed content and recorded validation evidence. Wisdom consists of accountable human decisions about demonstration policy issuance and model promotion. Predictions remain distinguishable from human-confirmed labels.
+
+Infrastructure: the submitted implementation uses local PostgreSQL 16, filesystem object storage and Python. Docker or an external secured PostgreSQL server is supported. The local native development server binds loopback and uses trust authentication; it must not be exposed. Earlier Azure batch results are retained historical evidence. A future hosted deployment can replace filesystem objects with private blob storage, run a scheduled/container worker and use managed PostgreSQL and identity. These future services are proposed, not claimed to be deployed in Part IV.
+
+Principles: preserve lineage and immutable proposals; validate before writing; separate predictions from decisions; train on verified labels; preserve the working model on failure; and minimize sensitive data. The organizational framework assigns customer input ownership, reviewer content/decision responsibility and administrator deployment responsibility. The delivery method proceeds from use cases and schema constraints to additive migration, model compatibility checks, integration tests and measured demonstrations, then controlled release and operational monitoring.
+
+## Governance and lifecycle
+
+Metadata records feature definitions, source/provenance, object hashes, model versions and rule versions. Intake validates ranges, size, UTF-8 encoding, unknown values and duplicate hashes. Access control distinguishes customer ownership and staff roles. Passwords use salted PBKDF2 SHA-256; no runtime credentials are committed. The login throttle is session-local and is not a production abuse defense. Append-only audit triggers prevent normal UPDATE/DELETE of the audit stream; database administrators remain privileged and require separate production controls.
+
+Only public or fictional data is permitted in this classroom demonstration. There is no automated private-data scanner, consent-management platform or certified healthcare security boundary. Production would require approved purpose/consent, retention schedules, encryption, identity federation, least-privilege database users, access reviews, breach response and deletion/export procedures. These controls are documented requirements, not implemented claims.
+
+Fairness checks and subgroup limitations from Part III remain applicable. Protected attributes are not used as pricing inputs, but proxy effects and source bias can remain. No automatic insurer eligibility decision is made for real people. A new health model would require separate validation, recalibrated score bands and authorized pricing review; the text retraining pipeline cannot promote a health model. Monitor missingness, failed jobs, model/label drift, repeated validation selection and access failures before any expansion.
+
+Backups must pair a consistent database dump with runtime/objects and runtime/models. Stop writes for the simple local backup procedure. Verify a restore into a separate empty database. Preserve model/artifact hashes and restricted backup access; never commit backups containing private runtime records. The retained Part III snapshot is baseline reproducibility, not a backup of new runtime activity.
+
+## Optimization and implementation evidence
+
+Explicit joins and correlated event subqueries avoid per-row ORM lookups. Lists are bounded to at most 100 records; model artifact loads are hash-verified and cached. The engine uses connection pooling. Unique/partial indexes cover identity, document keys, job claiming and a single active training job; inherited indexes and their previous evidence remain in Part III. The 50-row local benchmark compares identical quote/score/premium results and includes the principal lookup in both paths. It is not a claim about large-scale throughput. No speculative denormalization or partitioning was added to the small application tables.
+
+Integration tests exercise actual PostgreSQL constraints, authorization, duplicates, concurrency, injected rollback, document integrity, verified-label gating, actual model fitting, promotion and rollback. The executable source is authoritative; screenshots and JSON outputs record observed runs. Production hosting, external validation, actuarial pricing, disaster recovery exercises and enterprise SSO remain outside this local academic implementation.

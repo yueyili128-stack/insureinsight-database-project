@@ -1,0 +1,67 @@
+[
+  {
+    "key": "uci891_metadata",
+    "source_url": "https://archive.ics.uci.edu/api/dataset?id=891",
+    "resolved_url": "https://archive.ics.uci.edu/api/dataset?id=891",
+    "path": "raw/uci891_metadata.json",
+    "mime_type": "application/json",
+    "publisher": "UCI",
+    "rights": "Metadata; consult linked original source for dataset license.",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "bytes": 7386,
+    "sha256": "15cdeccc6e8c979b9e06ff320aa0850c25aba1bc55fe167bb0fd80fdeb55bf1f",
+    "is_synthetic": false
+  },
+  {
+    "key": "cdc_indicators",
+    "source_url": "https://archive.ics.uci.edu/static/public/891/data.csv",
+    "resolved_url": "https://archive.ics.uci.edu/static/public/891/data.csv",
+    "path": "raw/cdc_indicators.csv",
+    "mime_type": "text/csv",
+    "publisher": "UCI / CDC-derived indicators",
+    "rights": "Source terms recorded in uci891_metadata.json; UCI DOI 10.24432/C53919.",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "bytes": 13494568,
+    "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964",
+    "is_synthetic": false
+  },
+  {
+    "key": "early_diabetes",
+    "source_url": "https://archive.ics.uci.edu/static/public/529/early+stage+diabetes+risk+prediction+dataset.zip",
+    "resolved_url": "https://archive.ics.uci.edu/static/public/529/early+stage+diabetes+risk+prediction+dataset.zip",
+    "path": "raw/early_diabetes.zip",
+    "mime_type": "application/zip",
+    "publisher": "UCI",
+    "rights": "CC BY 4.0; DOI 10.24432/C5VG8H.",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "bytes": 34828,
+    "sha256": "67594c0f11257688b57493798e70737b7156ba37a2e6ac75507ae3a35221a388",
+    "is_synthetic": false
+  },
+  {
+    "key": "diabetes_risk_article",
+    "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/risk-factors-type-2-diabetes",
+    "resolved_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/risk-factors-type-2-diabetes",
+    "path": "raw/diabetes_risk_article.html",
+    "mime_type": "text/html",
+    "publisher": "NIDDK / NIH",
+    "rights": "US government health information; retain provenance; no third-party images reused.",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "bytes": 50988,
+    "sha256": "c78707efbe08a369c70f113ff88af58565b74de05eeb5880c40e8f937fb16b16",
+    "is_synthetic": false
+  },
+  {
+    "key": "diabetes_prevention_article",
+    "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes",
+    "resolved_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes",
+    "path": "raw/diabetes_prevention_article.html",
+    "mime_type": "text/html",
+    "publisher": "NIDDK / NIH",
+    "rights": "US government health information; retain provenance; no third-party images reused.",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "bytes": 51601,
+    "sha256": "63e00e3cf7a717d0b6fdbcc30651258fab099a19d225a7642bdd0589e155ec52",
+    "is_synthetic": false
+  }
+]

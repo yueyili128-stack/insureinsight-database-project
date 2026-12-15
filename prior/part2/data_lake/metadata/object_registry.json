@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "source_id": 2,
+    "run_id": 1,
+    "object_key": "raw/cdc_indicators.csv",
+    "layer": "raw",
+    "mime_type": "text/csv",
+    "byte_size": 13494568,
+    "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": null
+  },
+  {
+    "id": 2,
+    "source_id": 5,
+    "run_id": 1,
+    "object_key": "raw/diabetes_prevention_article.html",
+    "layer": "raw",
+    "mime_type": "text/html",
+    "byte_size": 51601,
+    "sha256": "63e00e3cf7a717d0b6fdbcc30651258fab099a19d225a7642bdd0589e155ec52",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": null
+  },
+  {
+    "id": 3,
+    "source_id": 4,
+    "run_id": 1,
+    "object_key": "raw/diabetes_risk_article.html",
+    "layer": "raw",
+    "mime_type": "text/html",
+    "byte_size": 50988,
+    "sha256": "c78707efbe08a369c70f113ff88af58565b74de05eeb5880c40e8f937fb16b16",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": null
+  },
+  {
+    "id": 4,
+    "source_id": 3,
+    "run_id": 1,
+    "object_key": "raw/early_diabetes.csv",
+    "layer": "raw",
+    "mime_type": "text/csv",
+    "byte_size": 34682,
+    "sha256": "7889d9d0beb7dd1ccc58da99f72763f16afb259b5dbbaa086f8195366ff66137",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": 5
+  },
+  {
+    "id": 5,
+    "source_id": 3,
+    "run_id": 1,
+    "object_key": "raw/early_diabetes.zip",
+    "layer": "raw",
+    "mime_type": "application/zip",
+    "byte_size": 34828,
+    "sha256": "67594c0f11257688b57493798e70737b7156ba37a2e6ac75507ae3a35221a388",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": null
+  },
+  {
+    "id": 6,
+    "source_id": 1,
+    "run_id": 1,
+    "object_key": "raw/uci891_metadata.json",
+    "layer": "raw",
+    "mime_type": "application/json",
+    "byte_size": 7386,
+    "sha256": "15cdeccc6e8c979b9e06ff320aa0850c25aba1bc55fe167bb0fd80fdeb55bf1f",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": null
+  },
+  {
+    "id": 7,
+    "source_id": 2,
+    "run_id": 1,
+    "object_key": "curated/cdc_indicators_sample.csv",
+    "layer": "curated",
+    "mime_type": "text/csv",
+    "byte_size": 299170,
+    "sha256": "5321e7e408f62453ee29eb3efe390de43193a51734dd32ea2d3d416f16f51733",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": 1
+  },
+  {
+    "id": 8,
+    "source_id": 5,
+    "run_id": 1,
+    "object_key": "curated/diabetes_prevention_article.txt",
+    "layer": "curated",
+    "mime_type": "text/plain",
+    "byte_size": 9107,
+    "sha256": "dfaa14da5bde53521603a6923aa57606f86856e7199685eac690313c8b72200d",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": 2
+  },
+  {
+    "id": 9,
+    "source_id": 4,
+    "run_id": 1,
+    "object_key": "curated/diabetes_risk_article.txt",
+    "layer": "curated",
+    "mime_type": "text/plain",
+    "byte_size": 9051,
+    "sha256": "2eb327bb334d2fc4073fb8990cb2d9de8aa4512c0442a1f63da0f5cb0994e35a",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": 3
+  },
+  {
+    "id": 10,
+    "source_id": 3,
+    "run_id": 1,
+    "object_key": "curated/early_diabetes_clean.csv",
+    "layer": "curated",
+    "mime_type": "text/csv",
+    "byte_size": 36667,
+    "sha256": "0444366b4253f8eb9c1957442ebef4ed80a4bf787e5db9ec00be1aa3279c109c",
+    "retrieved_at": "2026-11-16T15:20:08.645022+00:00",
+    "parent_object_id": 4
+  }
+]

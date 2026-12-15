@@ -1,0 +1,160 @@
+[
+  {
+    "case_id": 1,
+    "text": "Diabetes prevention questions",
+    "expected_topics": [
+      "diabetes_prevention"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 2,
+    "text": "Understanding glucose readings",
+    "expected_topics": [
+      "diabetes_prevention"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 3,
+    "text": "Blood sugar information",
+    "expected_topics": [
+      "diabetes_prevention"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 4,
+    "text": "Prediabetes resources",
+    "expected_topics": [
+      "diabetes_prevention"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 5,
+    "text": "Physical activity resources",
+    "expected_topics": [
+      "physical_activity"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 6,
+    "text": "Exercise information",
+    "expected_topics": [
+      "physical_activity"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 7,
+    "text": "Walking and a workout",
+    "expected_topics": [
+      "physical_activity"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 8,
+    "text": "BMI information",
+    "expected_topics": [
+      "weight_management"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 9,
+    "text": "Body mass and weight",
+    "expected_topics": [
+      "weight_management"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 10,
+    "text": "Obesity information",
+    "expected_topics": [
+      "weight_management"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 11,
+    "text": "Tobacco resources",
+    "expected_topics": [
+      "smoking_cessation"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 12,
+    "text": "Cigarette use",
+    "expected_topics": [
+      "smoking_cessation"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 13,
+    "text": "Quit smoking support",
+    "expected_topics": [
+      "smoking_cessation"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 14,
+    "text": "Monthly premium",
+    "expected_topics": [
+      "insurance_information"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 15,
+    "text": "Policy coverage",
+    "expected_topics": [
+      "insurance_information"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 16,
+    "text": "Beneficiary information",
+    "expected_topics": [
+      "insurance_information"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 17,
+    "text": "Diabetes prevention and exercise",
+    "expected_topics": [
+      "diabetes_prevention",
+      "physical_activity"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 18,
+    "text": "BMI and insurance quote",
+    "expected_topics": [
+      "weight_management",
+      "insurance_information"
+    ],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 19,
+    "text": "The document discusses astronomy",
+    "expected_topics": [],
+    "origin": "Project-authored contract fixture; not independent test data"
+  },
+  {
+    "case_id": 20,
+    "text": "This is a historical essay",
+    "expected_topics": [],
+    "origin": "Project-authored contract fixture; not independent test data"
+  }
+]

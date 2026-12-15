@@ -1,0 +1,59 @@
+name: Expand verified release and publish website
+on:
+  push:
+    branches: [main]
+    paths:
+      - InsureInsight_Fullstack_Release.zip
+      - .github/workflows/publish.yml
+      - web/**
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand project source for browsing
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import zipfile
+          archive=Path('InsureInsight_Fullstack_Release.zip')
+          if archive.exists():
+              with zipfile.ZipFile(archive) as z:
+                  for info in z.infolist():
+                      p=PurePosixPath(info.filename)
+                      if not p.parts or p.parts[0]!='InsureInsight' or '..' in p.parts or p.is_absolute():
+                          raise SystemExit('Unexpected archive path')
+                      relative=Path(*p.parts[1:])
+                      if not relative.parts or info.is_dir(): continue
+                      if relative.parts[0] in {'.git','.github','runtime','.venv'} or relative.name=='.env':
+                          raise SystemExit('Private or administrative archive path rejected')
+                      relative.parent.mkdir(parents=True,exist_ok=True)
+                      relative.write_bytes(z.read(info))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m 'Expand final source and documentation [skip ci]'
+            git push
+          fi
+      - name: Validate frontend syntax
+        run: node --check web/app.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

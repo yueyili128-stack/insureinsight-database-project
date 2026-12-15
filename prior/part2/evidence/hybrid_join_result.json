@@ -1,0 +1,9 @@
+[
+  {
+    "display_name": "Demo Customer 01",
+    "survey_id": 1,
+    "object_key": "raw/diabetes_risk_article.html",
+    "source_key": "diabetes_risk_article",
+    "document_role": "GENERAL_INFORMATION_NOT_PERSONAL_EVIDENCE"
+  }
+]

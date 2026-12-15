@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: insureinsight-public-text-analysis
+experiment_name: part3-medical-text
+code: .
+command: python analysis_job.py --output ${{outputs.results}}
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+resources:
+  instance_type: Standard_D4as_v4
+  instance_count: 1
+limits:
+  timeout: 1800
+outputs:
+  results:
+    type: uri_folder
+    mode: upload

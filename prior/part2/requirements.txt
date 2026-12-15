@@ -1,0 +1,7 @@
+python-docx
+reportlab
+lxml
+PyMuPDF
+psycopg[binary]
+azure-identity
+azure-storage-blob

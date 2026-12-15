@@ -1,0 +1,39 @@
+Parent,Child,Child FK columns,Parent key columns,Parents per child,Children per parent
+Account,AccountBilling,"account_company_code, account_id","company_code, account_id",1,0..*
+BillingAccount,AccountBilling,billing_account_id,id,1,0..*
+Account,AccountRelation,"child_company_code, child_account_id","company_code, account_id",1,0..*
+Account,AccountRelation,"master_company_code, master_account_id","company_code, account_id",1,0..*
+Account,AccountAdminAssignment,"account_company_code, account_id","company_code, account_id",1,0..*
+AccountAdmin,AccountAdminAssignment,admin_id,id,1,0..*
+Account,AccountMember,"account_company_code, account_id","company_code, account_id",1,0..*
+Customer,AccountMember,customer_id,id,1,0..*
+Account,AccountAlias,"account_company_code, account_id","company_code, account_id",1,0..*
+Associate,WritingNumber,associate_id,id,1,0..*
+WritingNumber,ManagerContract,writing_number_id,id,1,0..*
+ManagerContract,ManagerContract,parent_manager_contract_id,id,0..1,0..*
+Account,AccountAssociate,"account_company_code, account_id","company_code, account_id",1,0..*
+ManagerContract,AccountAssociate,manager_contract_id,id,1,0..*
+Associate,AssociateRelation,from_associate_id,id,1,0..*
+Associate,AssociateRelation,to_associate_id,id,1,0..*
+Customer,CustomerRelation,from_customer_id,id,1,0..*
+Customer,CustomerRelation,to_customer_id,id,1,0..*
+Contract,ContractParty,contract_id,id,1,0..*
+Customer,ContractParty,customer_id,id,1,0..*
+ContractBenefit,BenefitParty,benefit_id,id,1,0..*
+Customer,BenefitParty,customer_id,id,1,0..*
+Associate,CommissionInheritance,deceased_associate_id,id,1,0..*
+Customer,CommissionInheritance,beneficiary_customer_id,id,1,0..*
+Account,Contract,"company_code, account_id","company_code, account_id",0..1,0..*
+ProductPlan,Contract,plan_id,id,1,0..*
+AccountMember,Contract,origin_membership_id,id,0..1,0..*
+Contract,ContractBenefit,contract_id,id,1,0..*
+ContractBenefit,ContractPremium,benefit_id,id,1,0..*
+ManagerContract,ContractPremium,selling_manager_contract_id,id,1,0..*
+ContractPremium,Commission,premium_id,id,1,0..*
+ManagerContract,Commission,manager_contract_id,id,1,0..*
+ContractPremium,ProductionCredit,premium_id,id,1,0..*
+WritingNumber,License,writing_number_id,id,1,0..*
+Associate,ProductionCredit,credited_associate_id,id,1,0..*
+Customer,PatientHealthSurvey,customer_id,id,1,0..*
+Customer,ChronicDiseaseRecord,customer_id,id,1,0..*
+PatientHealthSurvey,HealthAssessment,survey_id,id,1,0..*

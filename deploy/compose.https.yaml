@@ -1,0 +1,19 @@
+services:
+  gateway:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      API_HOST: ${API_HOST:?Set the HTTPS API hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls-data:/data
+      - tls-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  tls-data:
+  tls-config:

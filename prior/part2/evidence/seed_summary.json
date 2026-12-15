@@ -1,0 +1,9 @@
+{
+  "synthetic_customers": 21,
+  "synthetic_surveys": 20,
+  "external_research_observations": 5520,
+  "real_registered_objects": 10,
+  "health_assessments": 0,
+  "trained_models": 0,
+  "important": "External source rows are not Customer IDs; labels retained as source-specific schemes."
+}

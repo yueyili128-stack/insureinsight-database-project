@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "database_restore": "Actual PostgreSQL restore from the packaged snapshot",
+  "tables": 46,
+  "input_features": {
+    "Age": 7.0,
+    "BMI": 25.0,
+    "HighBP": 0.0,
+    "Smoker": 1.0,
+    "GenHlth": 3.0,
+    "HighChol": 0.0,
+    "PhysActivity": 1.0,
+    "HeartDiseaseorAttack": 0.0
+  },
+  "score_storage_precision": "numeric(18,6); comparison uses six-decimal rounding",
+  "recomputed_output": {
+    "rule_version": "SIM-2026-H2",
+    "model_score": 0.054089646333911834,
+    "risk_tier": "LOW",
+    "coverage_amount": 100000,
+    "base_premium": "100.00",
+    "adjustment": "0.00",
+    "suggested_premium": "100.00",
+    "currency": "USD",
+    "review_status": "PENDING_REVIEW",
+    "is_simulation": true,
+    "reason": "Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing"
+  },
+  "database_trace": {
+    "quote_id": 1,
+    "application_id": 1,
+    "customer": "Demo Customer 01",
+    "product": "Demonstration Life Plan",
+    "model_score": "0.054090",
+    "model_version": "p3-health-v2",
+    "rule_version": "SIM-2026-H2",
+    "base_premium": "100.00",
+    "adjustment": "0.0000",
+    "suggested_premium": "100.00",
+    "review_decision": "APPROVE",
+    "approved_premium": "100.00",
+    "calculation_snapshot": {
+      "simulation": true,
+      "source_row": 1,
+      "rule_version": "SIM-2026-H2",
+      "input_features": {
+        "Age": 7.0,
+        "BMI": 25.0,
+        "HighBP": 0.0,
+        "Smoker": 1.0,
+        "GenHlth": 3.0,
+        "HighChol": 0.0,
+        "PhysActivity": 1.0,
+        "HeartDiseaseorAttack": 0.0
+      }
+    }
+  },
+  "review_origin": "Previously stored synthetic approval fixture; no real reviewer action",
+  "future_steps": "Customer acceptance and policy issuance remain Part IV"
+}

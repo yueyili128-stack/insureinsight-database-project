@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tables": 40,
+  "attributes": 265,
+  "fk_edges": 58,
+  "connector_segments_clear": 410,
+  "source_objects_verified": 10,
+  "schema_source": "model/logical_model.json"
+}

@@ -1,0 +1,21 @@
+synthetic_application_id,research_source_row,rule_version,model_score,risk_tier,coverage_amount,base_premium,adjustment,suggested_premium,currency,review_status,is_simulation,reason
+1,1,SIM-2026-H2,0.0540896463339118,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+2,6,SIM-2026-H2,0.2233219444910715,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+3,0,SIM-2026-H2,0.5706097051359252,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+4,2,SIM-2026-H2,0.4062355347526595,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+5,4,SIM-2026-H2,0.1127788598573612,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+6,8,SIM-2026-H2,0.5141395586388212,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+7,14,SIM-2026-H2,0.1976969427414389,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+8,16,SIM-2026-H2,0.1697718079278731,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+9,30,SIM-2026-H2,0.505176790358276,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+10,31,SIM-2026-H2,0.1967944565021818,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+11,42,SIM-2026-H2,0.0812205893779345,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+12,51,SIM-2026-H2,0.067206429543979,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+13,55,SIM-2026-H2,0.0388477475349223,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+14,62,SIM-2026-H2,0.2935097337146771,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+15,63,SIM-2026-H2,0.218605329209464,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+16,65,SIM-2026-H2,0.5520472226306059,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+17,70,SIM-2026-H2,0.1322331896150824,MEDIUM,100000,100.00,0.10,110.00,USD,PENDING_REVIEW,True,Fictional scenario: MEDIUM band; 10.00% adjustment; not actuarial pricing
+18,75,SIM-2026-H2,0.0396677015125616,LOW,100000,100.00,0.00,100.00,USD,PENDING_REVIEW,True,Fictional scenario: LOW band; 0.00% adjustment; not actuarial pricing
+19,77,SIM-2026-H2,0.4406419542024035,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing
+20,81,SIM-2026-H2,0.3182823411053216,HIGH,100000,100.00,0.20,120.00,USD,PENDING_REVIEW,True,Fictional scenario: HIGH band; 20.00% adjustment; not actuarial pricing

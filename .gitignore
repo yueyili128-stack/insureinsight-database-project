@@ -1,0 +1,11 @@
+.env
+runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+*.log
+*.tmp
+.deploy-private/
+*.pem
+*.key

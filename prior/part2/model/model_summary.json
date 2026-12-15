@@ -1,0 +1,8 @@
+{
+  "tables": 40,
+  "columns": 265,
+  "foreign_keys": 58,
+  "checks": 48,
+  "target": "PostgreSQL 16+",
+  "base_part1_entities": 28
+}

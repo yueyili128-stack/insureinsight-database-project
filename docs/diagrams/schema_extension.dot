@@ -1,0 +1,13 @@
+digraph Schema {
+ graph [rankdir=TB,bgcolor=white,pad="0.3"];node [shape=record,fontname="Helvetica",fontsize=11];edge [fontname="Helvetica",fontsize=10];
+ user[label="{AppUser|PK id|UQ username|password_hash, role|FK customer_id → Customer}"];
+ evt[label="{ApplicationEvent|PK id|FK quote_id → Quote|FK actor_id → AppUser|FK contract_id → Contract|UQ quote_id + event_type|ACCEPTED / ISSUED}"];
+ doc[label="{DocumentVersion|PK id|document_key + sha256 UQ|FK object_id → LakeObject|FK analysis_id → DocumentAnalysis|FK uploaded_by, reviewed_by → AppUser|processing_status, review_status|training_label, business_topics}"];
+ job[label="{PipelineJob|PK id|FK document_id → DocumentVersion|FK requested_by → AppUser|job_type, state|payload, result, timestamps}"];
+ deploy[label="{ModelDeployment|PK model_name|FK model_version_id → ModelVersion|FK changed_by → AppUser}"];
+ audit[label="{AuditEvent|PK id|FK actor_id → AppUser|action, entity_type, entity_id|details, created_at|Append-only}"];
+ user->evt[label="1 : 0..N"];user->doc[label="1 : 0..N"];doc->job[label="1 : 0..N"];user->deploy[label="1 : 0..N",constraint=false];user->audit[label="1 : 0..N",constraint=false];
+{rank=same;evt;doc;}
+{rank=same;job;deploy;audit;}
+evt->audit[style=invis];doc->deploy[style=invis];
+}

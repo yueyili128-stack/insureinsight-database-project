@@ -1,0 +1,5 @@
+reportlab
+lxml
+PyMuPDF
+pypdf
+python-docx

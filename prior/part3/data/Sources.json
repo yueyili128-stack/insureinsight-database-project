@@ -1,0 +1,68 @@
+{
+  "text_revision": "d6afbd7ff4eb215db2470980023d7d7a3dfee7dc",
+  "objects": [
+    {
+      "path": "data/raw/medical_data_train-00000-of-00001.parquet",
+      "sha256": "0c32fa436349619a2f95dd7338a57e896ff98e6537c71de89b053bcb24aef6b0",
+      "url": "https://huggingface.co/datasets/TimSchopf/medical_abstracts/resolve/d6afbd7ff4eb215db2470980023d7d7a3dfee7dc/data/train-00000-of-00001.parquet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "data/raw/medical_data_test-00000-of-00001.parquet",
+      "sha256": "c4f720ada4b69e5fc8f37f4965397839d45a061d5ebb663f3bf2cce2b1209f04",
+      "url": "https://huggingface.co/datasets/TimSchopf/medical_abstracts/resolve/d6afbd7ff4eb215db2470980023d7d7a3dfee7dc/data/test-00000-of-00001.parquet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "data/raw/medical_labels_train-00000-of-00001.parquet",
+      "sha256": "fbb99ba9bdf58e0fb3b149483c272b7a73f04155eab5b4b042ca1150357b537a",
+      "url": "https://huggingface.co/datasets/TimSchopf/medical_abstracts/resolve/d6afbd7ff4eb215db2470980023d7d7a3dfee7dc/labels/train-00000-of-00001.parquet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "data/raw/medical_README.md",
+      "sha256": "b1944059a32d4952b69478db8e9c0659b162181deaae1e452f8dfffd3bbdf8b3",
+      "url": "https://huggingface.co/datasets/TimSchopf/medical_abstracts/resolve/d6afbd7ff4eb215db2470980023d7d7a3dfee7dc/README.md",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "path": "data/raw/cdc_indicators.csv",
+      "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964",
+      "source": "UCI dataset 891",
+      "derivative": false
+    },
+    {
+      "path": "data/curated/cdc_indicators_sample.csv",
+      "sha256": "5321e7e408f62453ee29eb3efe390de43193a51734dd32ea2d3d416f16f51733",
+      "source": "UCI dataset 891",
+      "derivative": true
+    },
+    {
+      "path": "data/curated/diabetes_prevention_article.txt",
+      "sha256": "dfaa14da5bde53521603a6923aa57606f86856e7199685eac690313c8b72200d",
+      "source": "NIH NIDDK Part II snapshot",
+      "derivative": true
+    },
+    {
+      "path": "data/curated/diabetes_risk_article.txt",
+      "sha256": "2eb327bb334d2fc4073fb8990cb2d9de8aa4512c0442a1f63da0f5cb0994e35a",
+      "source": "NIH NIDDK Part II snapshot",
+      "derivative": true
+    },
+    {
+      "path": "models/health_classifier.joblib",
+      "sha256": "05bee151ecedd8b0671fde7ff235ce3f090119b5cc86da409a8fd543aab30ded",
+      "source": "Executed project training artifact"
+    },
+    {
+      "path": "models/text_classifier.joblib",
+      "sha256": "4eafca5277573a7d8003f43b7159bebdaa66aa80a627d92e664cc59240d5441d",
+      "source": "Executed project training artifact"
+    },
+    {
+      "path": "models/cloud_text_model.joblib",
+      "sha256": "698d9841de4480aa9ea1839bd6be709a9b7f7b179e2d76af4fe49c20db682a98",
+      "source": "Executed project training artifact"
+    }
+  ]
+}

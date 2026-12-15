@@ -1,0 +1,33 @@
+Module,Slide,Scenario,Representation
+Account,6,Three product PO boxes,"AccountBilling line_of_business routes LIFE, AH and FSA to different BillingAccounts."
+Account,6,Salaried and hourly invoices,line_of_business and employee_class distinguish six product/class routing combinations.
+Account,6,Shared paperwork address,Distinct Accounts reuse a shared BillingAccount.
+Account,6,Archdiocese and member churches,AccountRelation links both churches to the Archdiocese.
+Account,6,Different masters for different systems,Different relationship_type rows select GROUP_MASTER and FLEX_MASTER independently.
+Account,6,Three account administrators,AccountAdminAssignment is scoped by line_of_business.
+Account,6,One expert across accounts,One AccountAdmin has assignments to multiple Accounts.
+Account,6,Multiple employees,AccountMember identifies each employee episode.
+Account,6,Former employer with active policies,Contract.origin_membership_id retains the original employment episode after it ends.
+Account,6,Concurrent employment,One Customer may have concurrent AccountMember episodes at different Accounts.
+Account,6,Rehire with retained policies,New effective-dated episode records rehire; original policy identity remains; preserve at least 13 months.
+Account,6,Three source aliases,AccountAlias preserves all three source originals; merge only compatible CompanyCodes.
+Account,6,Additional duplicate alias,A distinct duplicate source key is retained; repeated source key/version delivery is idempotent.
+Account,6,CompanyCode in identity,Composite PK includes company_code; company/name/postal-address alternate key rejects same-company duplication.
+Associate,7,One SitCode services many accounts,Many AccountAssociate assignments can reuse the same ManagerContract.
+Associate,7,Several roles for one account,"AccountAssociate.service_role distinguishes original/current servicing, assisting and broker."
+Associate,7,Writing numbers and state licenses,"Associate has multiple WritingNumbers; License rows authorize each writing number by state, product and period."
+Associate,7,Formal and side deal chains,ManagerContract parent links preserve formal SitCode 0 and side-deal SitCode A chains independently.
+Associate,7,Commissions and production credit,"Commission references ManagerContract; ProductionCredit references credited Associate, level and geographic unit-parent snapshot."
+Associate,7,Broker relationship,AssociateRelation type BROKER.
+Associate,7,Recruiter relationship,AssociateRelation type RECRUITER.
+Contract,8,Year one bachelor coverage,"Contract -> ContractBenefit -> ContractPremium, with John selling ManagerContract."
+Contract,8,Year two spouse added,"Add wife benefit/premium sold by Luis under same contract, preserving John earlier component."
+Contract,8,Year three twins added,Add twin coverage instances and premiums sold by Adi without replacing prior family benefits.
+Customer,9,Family and trust relationships,Customer party_type supports trust and individuals; CustomerRelation records family/trustee links.
+Customer,9,Owner and payer differ,ContractParty assigns OWNER to Daddy and PAYER to trust; separate life policy has its own roles.
+Customer,9,Family coverage and son only rider,BenefitParty covers family on base coverage but only son on dread-disease rider; accident policy is separate.
+Customer,9,Two employers,AccountMember supports simultaneous Dana and Scott employment.
+Customer,9,Inherited commissions from two agents,CommissionInheritance links Walt to wife/son and Dave to Walt son; active share totals are per deceased associate.
+Health extension,Extension,Repeated health surveys,Two PatientHealthSurvey rows for one Customer retain dated feature snapshots; the customer must be a PERSON.
+Health extension,Extension,Observed outcome is distinct from prediction,"ChronicDiseaseRecord stores dated PRESENT, ABSENT or UNKNOWN evidence; missing records never imply ABSENT. HealthAssessment does not create diagnoses."
+Health extension,Extension,Reassessment and model traceability,"Several HealthAssessment rows can reference one survey, with immutable model version, URI, feature schema, target, thresholds and probability."

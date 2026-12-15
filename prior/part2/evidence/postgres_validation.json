@@ -1,0 +1,73 @@
+{
+  "engine": "PGlite PostgreSQL WASM",
+  "engine_version": {
+    "version": "PostgreSQL 18.6 (PGlite 0.5.16) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit"
+  },
+  "status": "PASS",
+  "counts": {
+    "tables": 40,
+    "research_rows": 5520,
+    "lake_objects": 10,
+    "predictions": 0
+  },
+  "checks": [
+    {
+      "check": "Execute 01_logical_schema.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "Execute 02_semantic_rules.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "Execute 03_demo_and_source_data.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "Normalized same-company duplicate",
+      "result": "PASS",
+      "rejected_with": "duplicate key value violates unique constraint \"ux_account_normalized_identity\""
+    },
+    {
+      "check": "Composite account identity",
+      "result": "PASS",
+      "rejected_with": "insert or update on table \"AccountMember\" violates foreign key constraint \"fk_6_accountmember\""
+    },
+    {
+      "check": "Unknown disease status is explicit",
+      "result": "PASS",
+      "rejected_with": "new row for relation \"ChronicDiseaseRecord\" violates check constraint \"ck_chronicdiseaserecord_0\""
+    },
+    {
+      "check": "Trust cannot submit a survey",
+      "result": "PASS",
+      "rejected_with": "Health surveys require a PERSON customer"
+    },
+    {
+      "check": "Age band cannot become exact age",
+      "result": "PASS",
+      "rejected_with": "new row for relation \"PatientHealthSurvey\" violates check constraint \"ck_patienthealthsurvey_2\""
+    },
+    {
+      "check": "Authorization cannot cross associates",
+      "result": "PASS",
+      "rejected_with": "License and writing number must have the same Associate"
+    },
+    {
+      "check": "Reversed temporal interval",
+      "result": "PASS",
+      "rejected_with": "new row for relation \"AccountMember\" violates check constraint \"ck_accountmember_0\""
+    },
+    {
+      "check": "Orphan observation object",
+      "result": "PASS",
+      "rejected_with": "insert or update on table \"ExternalObservation\" violates foreign key constraint \"fk_57_externalobservation\""
+    },
+    {
+      "check": "Duplicate object source row",
+      "result": "PASS",
+      "rejected_with": "duplicate key value violates unique constraint \"ExternalObservation_object_id_source_row_key\""
+    }
+  ],
+  "cloud_database_deployed": false
+}

@@ -1,0 +1,92 @@
+{
+  "status": "VERIFIED",
+  "verified_at": "2026-11-16T16:06:13.814599+00:00",
+  "account": "dmspartii",
+  "container": "insureinsight",
+  "prefix": "insureinsight/part2/b7df3bbc759433f8",
+  "verified_objects": 10,
+  "objects": [
+    {
+      "local_path": "raw/cdc_indicators.csv",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/cdc_indicators.csv",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/cdc_indicators.csv",
+      "bytes": 13494568,
+      "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964",
+      "verified": true
+    },
+    {
+      "local_path": "raw/diabetes_prevention_article.html",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/diabetes_prevention_article.html",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/diabetes_prevention_article.html",
+      "bytes": 51601,
+      "sha256": "63e00e3cf7a717d0b6fdbcc30651258fab099a19d225a7642bdd0589e155ec52",
+      "verified": true
+    },
+    {
+      "local_path": "raw/diabetes_risk_article.html",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/diabetes_risk_article.html",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/diabetes_risk_article.html",
+      "bytes": 50988,
+      "sha256": "c78707efbe08a369c70f113ff88af58565b74de05eeb5880c40e8f937fb16b16",
+      "verified": true
+    },
+    {
+      "local_path": "raw/early_diabetes.csv",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/early_diabetes.csv",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/early_diabetes.csv",
+      "bytes": 34682,
+      "sha256": "7889d9d0beb7dd1ccc58da99f72763f16afb259b5dbbaa086f8195366ff66137",
+      "verified": true
+    },
+    {
+      "local_path": "raw/early_diabetes.zip",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/early_diabetes.zip",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/early_diabetes.zip",
+      "bytes": 34828,
+      "sha256": "67594c0f11257688b57493798e70737b7156ba37a2e6ac75507ae3a35221a388",
+      "verified": true
+    },
+    {
+      "local_path": "raw/uci891_metadata.json",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/raw/uci891_metadata.json",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/raw/uci891_metadata.json",
+      "bytes": 7386,
+      "sha256": "15cdeccc6e8c979b9e06ff320aa0850c25aba1bc55fe167bb0fd80fdeb55bf1f",
+      "verified": true
+    },
+    {
+      "local_path": "curated/cdc_indicators_sample.csv",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/curated/cdc_indicators_sample.csv",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/curated/cdc_indicators_sample.csv",
+      "bytes": 299170,
+      "sha256": "5321e7e408f62453ee29eb3efe390de43193a51734dd32ea2d3d416f16f51733",
+      "verified": true
+    },
+    {
+      "local_path": "curated/diabetes_prevention_article.txt",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/curated/diabetes_prevention_article.txt",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/curated/diabetes_prevention_article.txt",
+      "bytes": 9107,
+      "sha256": "dfaa14da5bde53521603a6923aa57606f86856e7199685eac690313c8b72200d",
+      "verified": true
+    },
+    {
+      "local_path": "curated/diabetes_risk_article.txt",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/curated/diabetes_risk_article.txt",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/curated/diabetes_risk_article.txt",
+      "bytes": 9051,
+      "sha256": "2eb327bb334d2fc4073fb8990cb2d9de8aa4512c0442a1f63da0f5cb0994e35a",
+      "verified": true
+    },
+    {
+      "local_path": "curated/early_diabetes_clean.csv",
+      "blob_key": "insureinsight/part2/b7df3bbc759433f8/curated/early_diabetes_clean.csv",
+      "uri": "https://dmspartii.blob.core.windows.net/insureinsight/insureinsight/part2/b7df3bbc759433f8/curated/early_diabetes_clean.csv",
+      "bytes": 36667,
+      "sha256": "0444366b4253f8eb9c1957442ebef4ed80a4bf787e5db9ec00be1aa3279c109c",
+      "verified": true
+    }
+  ],
+  "authentication": "Microsoft Entra ID via AzureCliCredential in Azure Cloud Shell",
+  "public_access": false
+}

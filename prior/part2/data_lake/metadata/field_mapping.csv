@@ -1,0 +1,15 @@
+Dataset,Source field,Meaning,Stored location,Operational feature compatibility
+CDC indicators,ID,Source-local row identifier only,Raw CSV retained; excluded from predictor JSON,Must never become a Customer ID
+CDC indicators,Diabetes_binary,0 no diabetes; 1 prediabetes OR diabetes,ExternalObservation.label_raw with CDC_PREDIABETES_OR_DIABETES,Does not imply confirmed type 2 disease or future onset
+CDC indicators,Age,Source-coded age band 1 through 13,ExternalObservation.features.Age,PatientHealthSurvey.age_band_code; do not invent exact age
+CDC indicators,Sex,Source code retained,ExternalObservation.features.Sex,Decode with source metadata before an operational feature comparison
+CDC indicators,BMI,Body mass index,ExternalObservation.features.BMI,PatientHealthSurvey.bmi after numeric validation
+CDC indicators,Smoker,Lifetime smoking of at least 100 cigarettes,ExternalObservation.features.Smoker,PatientHealthSurvey.smoked_100_lifetime; not current smoking status
+CDC indicators,PhysActivity,Physical activity in past 30 days,ExternalObservation.features.PhysActivity,PatientHealthSurvey.physically_active; not exercise_hours
+CDC indicators,HvyAlcoholConsump,Source-defined heavy alcohol indicator,ExternalObservation.features.HvyAlcoholConsump,Do not infer alcohol quantity or a different category scale
+CDC indicators,Fruits and Veggies,Two source binary dietary indicators,ExternalObservation.features,Fruit and vegetable answers do not define a complete diet_quality score
+Early diabetes,class,Source Positive or Negative class,ExternalObservation.label_raw with EARLY_DIABETES_CLASS,Keep separate from CDC combined target
+Early diabetes,age,Reported exact age,ExternalObservation.features.age,Can support exact-age feature after numeric validation
+Early diabetes,gender,Source categorical gender,ExternalObservation.features.gender,Preserve source coding and population context
+Early diabetes,Symptom columns,Questionnaire Yes or No responses,ExternalObservation.features,Separate symptom feature schema; do not infer missing lifestyle answers
+NIDDK documents,HTML body,Public health knowledge content,LakeObject and curated text derivatives,PlanDocument or SurveyDocument with general-information role; not individual outcome evidence

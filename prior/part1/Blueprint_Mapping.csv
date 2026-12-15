@@ -1,0 +1,21 @@
+Blueprint structure,Proposed representation,Scope or transformation
+Account and GroupMaster Flex account structures,"Account, AccountRelation",Kept as canonical accounts and typed master links.
+BillingAccount and account billing links,"BillingAccount, AccountBilling",M:N destinations retain line of business and employee class.
+Account administrators and roles,"AccountAdmin, AccountAdminAssignment",Role values retained on dated assignment rows.
+Account members and account aliases,"AccountMember, AccountAlias",Employment history and immutable original source payloads retained.
+Associate and WritingNumber,"Associate, WritingNumber",Stable surrogate identities replace descriptive composite identifiers.
+State license authorization,License,Compact writing-number authorization rows; repeated legal-license facts must agree.
+ManagerContract and coordinate commission chain,"ManagerContract, AccountAssociate",Versioned parent links implement SitCode 0 and side deals.
+Associate broker recruiter links,AssociateRelation,Typed directed M:N relationships.
+Premium management contract allocation,Commission,Premium-to-SitCode allocation preserves the commission chain.
+Coordinate geographical production chain,ProductionCredit,Dated geographic level and unit-parent allocation snapshots; separate geographic catalog deferred.
+Customer and CustomerRelation,"Customer, CustomerRelation","Persons, organizations and trusts; stable party IDs and typed links."
+ContractingPartyInRole and benefit party links,"ContractParty, BenefitParty",Contract owner/payer separate from benefit-level insured/beneficiary.
+Customer to associate commission beneficiaries,CommissionInheritance,Direct M:N link; heirs need not become associates.
+Product line series plan and rider,"ProductPlan, ContractBenefit",Product/series folded into plan; rider catalog folded into benefit instance.
+Contract benefit and premium,"Contract, ContractBenefit, ContractPremium",Preserved 1:N:N chain and dated selling attribution.
+Customer address alias and image catalogs,Customer.postal_address,"Current address folded into Customer; independent address history, customer alias and image catalogs deferred."
+Payments invoices remittances financial institutions,Outside current boundary,Separate transaction-processing extension; not used by slides 6-9 cases.
+Claims and claim participants,Outside current boundary,Deferred workflow; condition observations are not claims.
+Contest reference data,Outside current boundary,Production attribution retained; contest definitions and contest-specific scores deferred.
+Health survey workflow,"PatientHealthSurvey, ChronicDiseaseRecord, HealthAssessment",Three explicit extensions for Parts II-IV; not claimed to be original blueprint entities.

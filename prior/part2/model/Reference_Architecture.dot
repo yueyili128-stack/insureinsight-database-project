@@ -1,0 +1,19 @@
+digraph Architecture {
+ graph [rankdir=TB,bgcolor=white,pad=0.3,nodesep=0.5,ranksep=0.7];
+ node [shape=box,style="rounded",fontname=Helvetica,fontsize=11,margin="0.18,0.12",color="#333333"];
+ edge [fontname=Helvetica,fontsize=9,color="#555555"];
+ public [label="Public research data\nUCI datasets and NIH documents"];
+ intake [label="Customer survey intake\nApplication in Part IV",style="rounded,dashed"];
+ ingest [label="Collection and validation\nChecksums, provenance, schema checks"];
+ raw [label="Raw and curated object lake\nLocal bytes collected\nAzure objects verified"];
+ db [label="PostgreSQL logical schema\nInsurance records and lake catalog\nValidated in embedded PostgreSQL"];
+ ml [label="Part III classifier\nVersioned inputs and evaluation",style="rounded,dashed"];
+ review [label="Authorized reviewer\nAssessment history and evidence\nNo automatic premium update",style="rounded,dashed"];
+ public -> ingest; ingest -> raw [label="immutable objects"]; ingest -> db [label="metadata and research rows"];
+ intake -> db [label="dated survey"];
+ raw -> ml [label="permitted features and documents",style=dashed];
+ db -> ml [label="surveys and target definitions",style=dashed];
+ ml -> db [label="future assessment write-back",style=dashed];
+ db -> review [label="operational and lineage joins",style=dashed];
+ raw -> db [label="object keys and SHA-256"];
+}

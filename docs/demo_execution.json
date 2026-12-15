@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "ui_actions": [
+    "application",
+    "assessment",
+    "review",
+    "acceptance",
+    "atomic issuance",
+    "document import",
+    "ML analysis",
+    "topic confirmation",
+    "retrieval",
+    "automatic training",
+    "admin promotion"
+  ],
+  "quote_id": 21,
+  "policies": [
+    {
+      "id": 21,
+      "contract_number": "P4-21-21",
+      "status": "ACTIVE",
+      "coverage_amount": "100000.000000",
+      "monthly_premium": "100.0000000000000000",
+      "quote_id": 21
+    }
+  ],
+  "training_job": {
+    "id": 7,
+    "type": "TRAIN",
+    "state": "SUCCEEDED",
+    "document_id": null,
+    "result": {
+      "passed": true,
+      "sha256": "911c3dabd728f91963fdec9090f4319f2fd2ff46d08c6db6125fe2fccae3ab3c",
+      "model_id": 102,
+      "selection_scope": "Fixed original validation partition; no final test used; repeated validation can overfit and external validation remains absent",
+      "validation_rows": 1498,
+      "new_labeled_rows": 5,
+      "allowed_degradation": 0.02,
+      "baseline_train_rows": 5991,
+      "baseline_validation_macro_f1": 0.7647993265813489,
+      "candidate_validation_macro_f1": 0.765377619489218
+    },
+    "error": null
+  },
+  "screenshots": [
+    "01_application.png",
+    "02_assessment_quote.png",
+    "03_review.png",
+    "04_acceptance.png",
+    "05_policy.png",
+    "06_document_analysis.png",
+    "07_document_search.png",
+    "08_training_pipeline.png",
+    "09_model_deployment.png",
+    "10_audit.png"
+  ]
+}

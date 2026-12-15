@@ -1,0 +1,11 @@
+Change,Tables,Reason
+Company namespaces,Company,"A company code determines one company identity. Separate this reference from ETL source-system identity and reference it from Account, Contract and WritingNumber."
+Legal licenses and authorizations,License and LicenseWritingNumber,License ID determines legal state/product facts; a license-writing-number pair and period determine authorization. Splitting these dependencies eliminates repeated legal facts and inconsistent updates.
+Geographical credit hierarchy,GeographicNode and GeographicPosition,Unit identity determines its descriptive hierarchy; position identity determines an associate assignment and period. ProductionCredit now references a position instead of repeating geographic labels on every allocation.
+Plan rider catalog,ProductRider,Plan and rider code determine rider description. ContractBenefit references the catalog while retaining the actual coverage instance and dates.
+Model metadata,ModelVersion,"Model name and version determine target definition, feature schema, thresholds and artifact identity. HealthAssessment stores only its input/version link and output, preventing repeated metadata drift."
+Narrative storage,LakeObject and SurveyDocument,Move the inline clinical_note to a registered object with hash and provenance. M:N document links support repeated use without copying the original text.
+Hybrid data provenance,DataSource IngestionRun and LakeObject,"Separate source identity, collection execution and object version. Parent-object links preserve derivation from raw to curated objects."
+Public research identity,ExternalObservation,Source object and row identify a research observation. It has no customer FK; public respondents are not fabricated policyholders. The source-specific JSONB payload is isolated staging data.
+Relationship duplicates,Versioned alternate keys,"Surrogate IDs do not prevent duplicate business links. Add relationship endpoints, role when applicable, and effective_start to alternate keys; preserve concurrent distinct employers."
+Measurements and snapshots,PatientHealthSurvey,Keep exact age separate from age bands and lifetime smoking separate from current smoking. Unknown hours stay NULL; demographic snapshots intentionally preserve what was submitted at that time.

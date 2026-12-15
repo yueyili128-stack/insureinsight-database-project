@@ -1,0 +1,49 @@
+{
+  "per_row_orm": {
+    "select_count": [
+      203,
+      203,
+      203,
+      203,
+      203,
+      203,
+      203
+    ],
+    "milliseconds": [
+      62.86833000012848,
+      71.86453499980416,
+      71.60342299994227,
+      68.76667999995334,
+      70.57718999999452,
+      70.41177499991136,
+      72.451183000112
+    ],
+    "median_ms": 70.57718999999452
+  },
+  "joined_orm": {
+    "select_count": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "milliseconds": [
+      3.0292349999854196,
+      2.672389000053954,
+      2.404064000074868,
+      2.703445999941323,
+      2.407017999985328,
+      2.538853000032759,
+      2.436130999967645
+    ],
+    "median_ms": 2.538853000032759
+  },
+  "rows": 50,
+  "runs": 7,
+  "identical_quote_score_premium_results": true,
+  "scope": "Warm local PostgreSQL; includes principal authorization; no production scalability claim",
+  "schema_tables": 52
+}

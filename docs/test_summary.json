@@ -1,0 +1,7 @@
+{
+  "tests_run": 38,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "database": "Actual PostgreSQL 16.2; isolated inherited schema and Part IV migration"
+}

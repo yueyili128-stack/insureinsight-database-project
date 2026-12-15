@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+runtime
+__pycache__
+*.pyc
+docs
+prior/part1
+prior/part2

@@ -1,0 +1,212 @@
+[
+  {
+    "path": "Li_Part3_Report_Simplified.docx",
+    "bytes": 46149,
+    "sha256": "188914b8799c7a35eff5993c83187974af8eae998bc4361dca15087f6db5a4f2"
+  },
+  {
+    "path": "README.md",
+    "bytes": 5942,
+    "sha256": "f032b2797baa426df536b9fe8c3d36734a911f463baa99ae092a7a243f3a9c4b"
+  },
+  {
+    "path": "architecture/Governance.md",
+    "bytes": 3903,
+    "sha256": "143f6ff3df3cba86c8d08f4bdc17b9f10d6a4f6eaffc0fbb9ee1e46724a42531"
+  },
+  {
+    "path": "architecture/Reference_Architecture.pdf",
+    "bytes": 16404,
+    "sha256": "73cf21cded94896c40a4b730130279534942c835a14f54f27b25d463c8745207"
+  },
+  {
+    "path": "cloud/analysis_job.py",
+    "bytes": 4231,
+    "sha256": "b694d70828f3f57cda3b89400b643f51e0f6332fc1aff1a0dba10d060796279a"
+  },
+  {
+    "path": "cloud/job.yml",
+    "bytes": 472,
+    "sha256": "c38fd1dc749e9f83f8f477cc9e12f195d7cbcc7e6839eefb917f11848169af66"
+  },
+  {
+    "path": "cloud/model_requirements.txt",
+    "bytes": 64,
+    "sha256": "5f8d0bc204b48ae15b72794eadcbfd9957f7103986b812f8dce1a5044ee24465"
+  },
+  {
+    "path": "data/Data_Sources.md",
+    "bytes": 1746,
+    "sha256": "36e25fa43244e776583e6f3bf936407e95de9419049423f652127142b955edad"
+  },
+  {
+    "path": "data/Sources.json",
+    "bytes": 2926,
+    "sha256": "52a7df78b0dde94d100d084d1d06b59da111aaae25151848145219e43b52de9f"
+  },
+  {
+    "path": "data/business_documents.json",
+    "bytes": 22776,
+    "sha256": "8c3c63ee65615e5dd9c790b1554d696b3cadaa61d9bf02bf83ed7e353bf1473d"
+  },
+  {
+    "path": "data/business_routing_cases.json",
+    "bytes": 4032,
+    "sha256": "d8357a87898c617a35f77617a6079e9ac61fea94bcf52f44669191afe62835ae"
+  },
+  {
+    "path": "data/curated/cdc_indicators_sample.csv",
+    "bytes": 299170,
+    "sha256": "5321e7e408f62453ee29eb3efe390de43193a51734dd32ea2d3d416f16f51733"
+  },
+  {
+    "path": "data/curated/diabetes_prevention_article.txt",
+    "bytes": 9107,
+    "sha256": "dfaa14da5bde53521603a6923aa57606f86856e7199685eac690313c8b72200d"
+  },
+  {
+    "path": "data/curated/diabetes_risk_article.txt",
+    "bytes": 9051,
+    "sha256": "2eb327bb334d2fc4073fb8990cb2d9de8aa4512c0442a1f63da0f5cb0994e35a"
+  },
+  {
+    "path": "data/raw/cdc_indicators.csv",
+    "bytes": 13494568,
+    "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964"
+  },
+  {
+    "path": "data/raw/medical_README.md",
+    "bytes": 4957,
+    "sha256": "b1944059a32d4952b69478db8e9c0659b162181deaae1e452f8dfffd3bbdf8b3"
+  },
+  {
+    "path": "data/raw/medical_data_test-00000-of-00001.parquet",
+    "bytes": 1940057,
+    "sha256": "c4f720ada4b69e5fc8f37f4965397839d45a061d5ebb663f3bf2cce2b1209f04"
+  },
+  {
+    "path": "data/raw/medical_data_train-00000-of-00001.parquet",
+    "bytes": 7666434,
+    "sha256": "0c32fa436349619a2f95dd7338a57e896ff98e6537c71de89b053bcb24aef6b0"
+  },
+  {
+    "path": "data/raw/medical_labels_train-00000-of-00001.parquet",
+    "bytes": 1611,
+    "sha256": "fbb99ba9bdf58e0fb3b149483c272b7a73f04155eab5b4b042ca1150357b537a"
+  },
+  {
+    "path": "model/Data_Dictionary.csv",
+    "bytes": 19021,
+    "sha256": "f57dede901fadc5f49c5d9188039a9a21bbd7ff885fe465dc377f9eb15daa871"
+  },
+  {
+    "path": "model/Physical_Columns.csv",
+    "bytes": 14217,
+    "sha256": "1c9f67bfc5987bade3411b2746a243c5b5e77977d4c6475e7bcec27b0f6f133b"
+  },
+  {
+    "path": "model/Physical_Model.drawio",
+    "bytes": 37492,
+    "sha256": "1805727890d679057ecf21f1895d1e2e3c79e55255ef8ac756626a196b43f240"
+  },
+  {
+    "path": "model/Physical_Model.pdf",
+    "bytes": 49356,
+    "sha256": "04fba9476d0fce7c713bb49cdc8e79dcc44aec9e7f5c8930bd0f9a9f45f741d3"
+  },
+  {
+    "path": "model/Relationships.csv",
+    "bytes": 4049,
+    "sha256": "399689a84c58479a12950cdde3e8f84f6b7b58821782599f3f30409dbc01b244"
+  },
+  {
+    "path": "models/Health_Model_Card.md",
+    "bytes": 3333,
+    "sha256": "843f64bab55da7ed5ab898e8777dc59fc81b9bdf5f866135b88b5926cb0def97"
+  },
+  {
+    "path": "models/cloud_text_model.joblib",
+    "bytes": 1627869,
+    "sha256": "698d9841de4480aa9ea1839bd6be709a9b7f7b179e2d76af4fe49c20db682a98"
+  },
+  {
+    "path": "models/health_classifier.joblib",
+    "bytes": 11830105,
+    "sha256": "05bee151ecedd8b0671fde7ff235ce3f090119b5cc86da409a8fd543aab30ded"
+  },
+  {
+    "path": "models/model_registry.json",
+    "bytes": 1254,
+    "sha256": "e29e77ab6fce0425df2b9da73fe01ab0e40c6ab3a5c4b72d0e5a31f07268f6c4"
+  },
+  {
+    "path": "models/text_classifier.joblib",
+    "bytes": 1630240,
+    "sha256": "4eafca5277573a7d8003f43b7159bebdaa66aa80a627d92e664cc59240d5441d"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 96,
+    "sha256": "19193ca8f227d3b1341cf60a22285ee11bfbb9b033a5e4d4f2eec94736465b12"
+  },
+  {
+    "path": "results/Evaluation.json",
+    "bytes": 205836,
+    "sha256": "349a1be5ed83583f63f0d40e7590f006feb809d642d1023c65677d5e8b8b8929"
+  },
+  {
+    "path": "results/end_to_end_trace.json",
+    "bytes": 1761,
+    "sha256": "ea2624e10e91e7834479b09a7113d14467c07ad5caa1d4ccc5de93da70c61816"
+  },
+  {
+    "path": "results/sample_quotes.csv",
+    "bytes": 3450,
+    "sha256": "fc30d32f3095defe14a6bfd79d0989956e29566546505b2d12d02be3af536beb"
+  },
+  {
+    "path": "sql/08_business_queries.sql",
+    "bytes": 1346,
+    "sha256": "1c04b172eb7fb367b2e4fb4a8ff6fa6373ed4fd9599c5524efcd8f9b5713cca8"
+  },
+  {
+    "path": "sql/database_snapshot.sql",
+    "bytes": 2392048,
+    "sha256": "46cc7afcc125dd6a487848e8bd551c5ab84082fbde7f69778d677cfb1a1fb065"
+  },
+  {
+    "path": "src/business_text.py",
+    "bytes": 2979,
+    "sha256": "fbc4ddc9ac5884f71e6dabcf2be4a22cd670dc13dcbf37c916c100d2b27dcf76"
+  },
+  {
+    "path": "src/health_revision.py",
+    "bytes": 14963,
+    "sha256": "a8f13954af2f840e8e2f1bca8664c8be9e2cfd60b5e014703e3d9319f00d5511"
+  },
+  {
+    "path": "src/pricing_demo.py",
+    "bytes": 4227,
+    "sha256": "61276f51a7830199193a8f09c22af0599d2d405a69be58367a13d4fb6877c7ce"
+  },
+  {
+    "path": "src/run_demo.py",
+    "bytes": 2165,
+    "sha256": "0f68bc43457bdb565637777a82fe6f441c653bcceb63393109302157da521184"
+  },
+  {
+    "path": "src/train_text.py",
+    "bytes": 6230,
+    "sha256": "29e88ba7cbfdc28da31ffb5c7fb9a6ead6bf2fa798dec89f32e885d7f753c624"
+  },
+  {
+    "path": "workflow/Application_to_Policy.pdf",
+    "bytes": 14319,
+    "sha256": "dc6a075702affd7332628afbdf53babbfacb26f1ef18fd281eb74b92a5e0c5f6"
+  },
+  {
+    "path": "workflow/Use_Cases.md",
+    "bytes": 3092,
+    "sha256": "2888d3e664de9fd5a7e870f31c1a40782c1490c50b4081e6d7edb1c9aa3cc417"
+  }
+]
