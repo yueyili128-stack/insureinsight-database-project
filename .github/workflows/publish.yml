@@ -1,14 +1,14 @@
-name: Expand verified release and publish website
+name: Publish canonical website
 on:
   push:
     branches: [main]
-    paths:
-      - InsureInsight_Fullstack_Release.zip
-      - .github/workflows/publish.yml
-      - web/**
+    paths: [web/**, .github/workflows/publish.yml]
+  workflow_run:
+    workflows: [Synchronize final report and verified source]
+    types: [completed]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -24,40 +25,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Expand project source for browsing
-        run: |
-          python - <<'PY'
-          from pathlib import Path, PurePosixPath
-          import zipfile
-          archive=Path('InsureInsight_Fullstack_Release.zip')
-          if archive.exists():
-              with zipfile.ZipFile(archive) as z:
-                  for info in z.infolist():
-                      p=PurePosixPath(info.filename)
-                      if not p.parts or p.parts[0]!='InsureInsight' or '..' in p.parts or p.is_absolute():
-                          raise SystemExit('Unexpected archive path')
-                      relative=Path(*p.parts[1:])
-                      if not relative.parts or info.is_dir(): continue
-                      if relative.parts[0] in {'.git','.github','runtime','.venv'} or relative.name=='.env':
-                          raise SystemExit('Private or administrative archive path rejected')
-                      relative.parent.mkdir(parents=True,exist_ok=True)
-                      relative.write_bytes(z.read(info))
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .
-          if ! git diff --cached --quiet; then
-            git commit -m 'Expand final source and documentation [skip ci]'
-            git push
-          fi
-      - name: Validate frontend syntax
-        run: node --check web/app.mjs
+      - run: node --check web/app.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
-      - name: Allow artifact metadata to become available
-        run: sleep 15
-      - name: Publish GitHub Pages
-        id: deployment
+      - run: sleep 15
+      - id: deployment
         uses: actions/deploy-pages@v4
