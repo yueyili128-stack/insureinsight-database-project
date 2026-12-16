@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 import joblib,pandas as pd
 from .config import PRIOR,RUNTIME
+from .rules import COVERAGE_MIN,COVERAGE_MAX
 EVIDENCE=json.loads((PRIOR/'results/Evaluation.json').read_text())
 HEALTH=EVIDENCE['results/health_metrics.json'];FEATURES=HEALTH['features']
 SELECTION=EVIDENCE['results/health_revision/frozen_selection.json']
@@ -32,5 +33,5 @@ def assess(values):
  values=validate_health(values);p=float(initial_model('health').predict_proba(pd.DataFrame([values])[FEATURES])[0,1]);score=Decimal(str(p)).quantize(Decimal('.000001'),ROUND_HALF_UP);a,b=map(Decimal,map(str,SELECTION['quote_boundaries']));band='LOW' if score<a else 'MEDIUM' if score<b else 'HIGH';return values,score,band
 def calculate(score,coverage):
  coverage=Decimal(str(coverage))
- if not coverage.is_finite() or coverage<1000 or coverage>1000000 or coverage!=coverage.quantize(Decimal('.01')):raise ValueError('Coverage must be USD 1,000 to 1,000,000 with at most two decimal places')
+ if not coverage.is_finite() or coverage<COVERAGE_MIN or coverage>COVERAGE_MAX or coverage!=coverage.quantize(Decimal('.01')):raise ValueError('Coverage must be USD 1,000 to 1,000,000 with at most two decimal places')
  a,b=map(Decimal,map(str,SELECTION['quote_boundaries']));band='LOW' if score<a else 'MEDIUM' if score<b else 'HIGH';rate={'LOW':Decimal('0'),'MEDIUM':Decimal('.1'),'HIGH':Decimal('.2')}[band];base=(Decimal('100')*coverage/Decimal('100000')).quantize(Decimal('.01'),ROUND_HALF_UP);return band,base,rate,(base*(1+rate)).quantize(Decimal('.01'),ROUND_HALF_UP)

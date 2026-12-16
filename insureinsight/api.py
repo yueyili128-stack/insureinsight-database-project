@@ -15,6 +15,7 @@ from .service import Workflow,record
 from .pipeline import Documents,Worker
 from .inference import FEATURES,SELECTION
 from .config import ROOT,PRIOR
+from .rules import COVERAGE_MIN,COVERAGE_MAX,REVIEW_REASON_MAX_LENGTH
 
 class Input(BaseModel):
  model_config=ConfigDict(extra='forbid')
@@ -23,13 +24,13 @@ class Login(Input):
  password:str=Field(min_length=1,max_length=256)
 class Application(Input):
  plan_id:int=1
- coverage:Decimal=Field(ge=1000,le=1000000,max_digits=12,decimal_places=2)
+ coverage:Decimal=Field(ge=COVERAGE_MIN,le=COVERAGE_MAX,max_digits=12,decimal_places=2)
  health:dict[str,StrictInt|StrictFloat]
  request_key:str=Field(min_length=8,max_length=100)
  fictional_data:bool
 class Review(Input):
  decision:str
- reason:str=Field(min_length=1,max_length=1000)
+ reason:str=Field(min_length=1,max_length=REVIEW_REASON_MAX_LENGTH)
  amount:Decimal|None=None
 class DocumentInput(Input):
  key:str=Field(min_length=1,max_length=120)

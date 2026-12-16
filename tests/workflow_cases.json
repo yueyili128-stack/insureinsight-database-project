@@ -1,0 +1,300 @@
+[
+  {
+    "name": "review upper bound accepted",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 100000
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER"
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER"
+      }
+    ]
+  },
+  {
+    "name": "review above upper bound rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 100000.01
+        },
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "negative amount rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": -1
+        },
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "fractional cent rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95.001
+        },
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "customer cannot review",
+    "steps": [
+      {
+        "action": "review",
+        "role": "CUSTOMER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        },
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "accept before review rejected",
+    "steps": [
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "rejected quote cannot be accepted",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "REJECT",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "exactly thirty days remains valid",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "days": 30
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER",
+        "days": 30
+      }
+    ]
+  },
+  {
+    "name": "expired acceptance rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "days": 31,
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "expired issuance rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER"
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER",
+        "days": 31,
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "repeat acceptance and issue are idempotent even after expiry",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER"
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER"
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "days": 31
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER",
+        "days": 31
+      }
+    ]
+  },
+  {
+    "name": "issue before acceptance rejected",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "issue",
+        "role": "REVIEWER",
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "customer cannot issue",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER"
+      },
+      {
+        "action": "issue",
+        "role": "CUSTOMER",
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "review decision is immutable",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        }
+      },
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 90
+        },
+        "error": true
+      }
+    ]
+  },
+  {
+    "name": "expired quote may be reviewed but cannot be accepted",
+    "steps": [
+      {
+        "action": "review",
+        "role": "REVIEWER",
+        "value": {
+          "decision": "MODIFY",
+          "reason": "Fictional rule parity review",
+          "amount": 95
+        },
+        "days": 31
+      },
+      {
+        "action": "accept",
+        "role": "CUSTOMER",
+        "days": 31,
+        "error": true
+      }
+    ]
+  }
+]

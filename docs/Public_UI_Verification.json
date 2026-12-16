@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Existing published browser demonstration; latest source synchronization not yet verified",
+  "url": "https://yueyili128-stack.github.io/insureinsight-database-project/",
+  "case": "Q-4 / P4-4",
+  "score_display": "6.57%",
+  "source_monthly": 100,
+  "reviewed_monthly": 95,
+  "annualized": 1140,
+  "checks": [
+    "No-password entry",
+    "Health assessment and quote",
+    "Reviewer modification",
+    "Customer acceptance",
+    "Reviewer simulated issuance",
+    "Refresh retained same policy",
+    "Document keyword search",
+    "Full-text and provenance inspection",
+    "Recorded-only model evidence clearly labeled"
+  ],
+  "not_tested": [
+    "Reset (pre-existing user demo records preserved)",
+    "JSON download",
+    "Latest shared-rule boundary cases in deployed UI"
+  ],
+  "evidence": "docs/screenshots/15_public_policy.png",
+  "storage": "Browser localStorage, not PostgreSQL",
+  "release_observation": "Published overview still shows old 38-test/Streamlit description."
+}

@@ -19,4 +19,8 @@ Open http://127.0.0.1:8000. Use the privately chosen password with customer, rev
 
 Readiness: `docker compose -f compose.fullstack.yaml ps`. Logs: `docker compose -f compose.fullstack.yaml logs --tail=100 api worker`. Only public/fictional data is allowed. Do not upload credentials, volumes or private health records.
 
-The retained 38-test report and screenshots record earlier actual local PostgreSQL execution. The video is assembled from actual execution screenshots, not a live screen recording or service. Docker startup is supplied for reproducibility; no claim of public backend availability is made. Part II/III Azure artifacts remain historical cloud evidence.
+The current 39-test report and screenshots record earlier actual local PostgreSQL execution. The video is assembled from actual execution screenshots, not a live screen recording or service. Docker startup is supplied for reproducibility; no claim of public backend availability is made. Part II/III Azure artifacts remain historical cloud evidence.
+
+For an automated Docker startup, worker and restart-persistence check, run `python scripts/docker_smoke.py`. See [Windows_Docker_Check.md](Windows_Docker_Check.md). Only a completed run creates `runtime/docker_acceptance.json`; native PostgreSQL checks do not establish Docker readiness.
+
+Owner-run Docker acceptance completed successfully on 2026-12-16; docs/docker_acceptance.json preserves the uploaded result, including successful text training and unchanged contract 21 after container recreation. This evidence is distinct from native PostgreSQL testing.

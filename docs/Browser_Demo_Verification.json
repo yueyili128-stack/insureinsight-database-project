@@ -1,7 +1,8 @@
 {
+  "shared_workflow_cases": 15,
   "status": "PASS",
   "parity_cases": 516,
-  "maximum_absolute_probability_error": 2.220446049250313e-16,
+  "maximum_absolute_probability_error": 1.1102230246251565e-16,
   "tolerance": 1e-12,
   "workflow": "Role ordering, invalid inputs, immutable proposals, reviewed amount, acceptance and idempotent issuance verified",
   "scope": "Browser simulation and model parity; not PostgreSQL or clinical validation"

@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Cancer treatment research",
+    "label": 1,
+    "body": "Synthetic annotated abstract on neoplasms. Tumor oncology chemotherapy cancer treatment response and malignant cells are described for this classroom workflow."
+  },
+  {
+    "title": "Tumor response research",
+    "label": 1,
+    "body": "Synthetic labeled medical abstract. A malignant tumor and neoplasms were studied with oncology treatment and chemotherapy response for software testing."
+  },
+  {
+    "title": "Digestive disorders research",
+    "label": 2,
+    "body": "Synthetic labeled abstract. Digestive system diseases involving intestinal inflammation bowel disease stomach symptoms and gastrointestinal treatment are studied."
+  },
+  {
+    "title": "Intestinal treatment research",
+    "label": 2,
+    "body": "Synthetic labeled abstract describing gastrointestinal and digestive system diseases. Bowel inflammation intestinal symptoms and stomach disorders are discussed."
+  },
+  {
+    "title": "Nervous system research",
+    "label": 3,
+    "body": "Synthetic labeled abstract on nervous system diseases. Brain neurons neurological disease and spinal cord function are discussed in this software fixture."
+  }
+]

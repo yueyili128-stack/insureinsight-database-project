@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "environment": "User local Docker Engine",
+  "verified_at": "2026-12-16T22:26:01Z",
+  "schema_tables": 52,
+  "quote_id": 21,
+  "contract_id_before": 21,
+  "contract_id_after": 21,
+  "source_proposal": 100,
+  "reviewed_monthly": 95,
+  "document_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "training_job": {
+    "id": 6,
+    "type": "TRAIN",
+    "state": "SUCCEEDED",
+    "document_id": null,
+    "result": {
+      "passed": true,
+      "sha256": "caa1c3d29f8f8d7bf33a43542466566a47c9fb908b83c9ad4b4ff8cd69f52e94",
+      "model_id": 102,
+      "selection_scope": "Fixed original validation partition; no final test used; repeated validation can overfit and external validation remains absent",
+      "validation_rows": 1498,
+      "new_labeled_rows": 5,
+      "allowed_degradation": 0.02,
+      "baseline_train_rows": 5991,
+      "baseline_validation_macro_f1": 0.7647993265813489,
+      "candidate_validation_macro_f1": 0.7643125486954511
+    },
+    "error": null
+  },
+  "checks": [
+    "API readiness",
+    "customer/reviewer/admin login",
+    "real quote transaction",
+    "review/accept/issue order",
+    "idempotent issuance",
+    "actual worker classification",
+    "actual text training and validation gate",
+    "container restart with volumes retained",
+    "quote/policy/document persistence"
+  ],
+  "model_promotion": "Not performed automatically; human administrator controls publication"
+}

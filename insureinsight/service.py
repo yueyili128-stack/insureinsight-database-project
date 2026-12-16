@@ -5,6 +5,7 @@ import hashlib
 from sqlalchemy import select,text,exists
 from .security import Auth,AccessDenied
 from .inference import assess,calculate,SELECTION
+from .rules import QUOTE_VALIDITY_DAYS,REVIEWED_MONTHLY_MAX,REVIEW_REASON_MAX_LENGTH
 now=lambda:datetime.now(timezone.utc)
 def record(s,db,actor,action,kind,entity_id,details=None):
  s.add(db.table('AuditEvent')(actor_id=actor,action=action,entity_type=kind,entity_id=entity_id,details=details or {},created_at=now()))
@@ -44,8 +45,8 @@ class Workflow:
    if not q:raise ValueError('Unknown quote')
    if s.scalar(select(T('QuoteReview').id).where(T('QuoteReview').quote_id==q.id)):raise ValueError('Quote already reviewed; create a new quote revision')
    approved=None if decision=='REJECT' else q.suggested_premium if decision=='APPROVE' else Decimal(str(amount))
-   if approved is not None and (not approved.is_finite() or approved<=0 or approved>100000 or approved!=approved.quantize(Decimal('.01'))):raise ValueError('Reviewed amount must be positive, finite and have at most two decimal places')
-   review=T('QuoteReview')(quote_id=q.id,reviewer=user.username,decision=decision,approved_premium=approved,reason=reason.strip()[:1000],reviewed_at=now());s.add(review);s.flush();record(s,self.db,user.id,'REVIEW','Quote',q.id,{'decision':decision});return review.id
+   if approved is not None and (not approved.is_finite() or approved<=0 or approved>REVIEWED_MONTHLY_MAX or approved!=approved.quantize(Decimal('.01'))):raise ValueError('Reviewed amount must be positive, finite and have at most two decimal places')
+   review=T('QuoteReview')(quote_id=q.id,reviewer=user.username,decision=decision,approved_premium=approved,reason=reason.strip()[:REVIEW_REASON_MAX_LENGTH],reviewed_at=now());s.add(review);s.flush();record(s,self.db,user.id,'REVIEW','Quote',q.id,{'decision':decision});return review.id
  def accept(self,user_id,quote_id):
   T=self.db.table
   with self.db.session.begin() as s:
@@ -57,7 +58,7 @@ class Workflow:
    if existing:return existing
    review=s.scalar(select(T('QuoteReview')).where(T('QuoteReview').quote_id==q.id))
    if not review or review.decision=='REJECT':raise ValueError('Only an approved or modified quote can be accepted')
-   if q.created_at+timedelta(days=30)<now():raise ValueError('Quote expired')
+   if q.created_at+timedelta(days=QUOTE_VALIDITY_DAYS)<now():raise ValueError('Quote expired')
    event=T('ApplicationEvent')(quote_id=q.id,event_type='ACCEPTED',actor_id=user.id,created_at=now());s.add(event);application.status='ACCEPTED';s.flush();record(s,self.db,user.id,'ACCEPT','Quote',q.id);return event.id
  def _premium(self,s,benefit_id,amount):
   T=self.db.table;template=s.scalar(select(T('ContractPremium')).order_by(T('ContractPremium').id).limit(1))
@@ -73,7 +74,7 @@ class Workflow:
    if not s.scalar(select(T('ApplicationEvent').id).where(T('ApplicationEvent').quote_id==q.id,T('ApplicationEvent').event_type=='ACCEPTED')):raise ValueError('Customer must accept the reviewed quote first')
    review=s.scalar(select(T('QuoteReview')).where(T('QuoteReview').quote_id==q.id));application=s.get(T('InsuranceApplication'),q.application_id)
    if not review or review.decision=='REJECT' or not review.approved_premium:raise ValueError('A valid reviewed amount is required')
-   if q.created_at+timedelta(days=30)<now():raise ValueError('Quote expired')
+   if q.created_at+timedelta(days=QUOTE_VALIDITY_DAYS)<now():raise ValueError('Quote expired')
    company=s.scalar(select(T('Company')).limit(1));contract=T('Contract')(company_code=company.company_code,account_id=None,plan_id=application.plan_id,contract_number=f'P4-{application.id}-{q.id}',status='ACTIVE',effective_start=date.today());s.add(contract);s.flush()
    benefit=T('ContractBenefit')(contract_id=contract.id,benefit_code='P4-BASE',benefit_type='LIFE',coverage_amount=application.coverage_amount,effective_start=date.today());s.add(benefit);s.flush()
    for role in ['OWNER','PAYER','INSURED']:s.add(T('ContractParty')(contract_id=contract.id,customer_id=application.customer_id,party_role=role,effective_start=date.today()))

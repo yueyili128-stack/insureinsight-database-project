@@ -1,5 +1,4 @@
 -r requirements.txt
-playwright>=1.56
-python-docx>=1.1
--r requirements-api.txt
 httpx==0.28.1
+python-docx>=1.1
+Pillow>=10

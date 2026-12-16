@@ -1,0 +1,8 @@
+{
+  "quote_validity_days": 30,
+  "coverage_min": 1000,
+  "coverage_max": 1000000,
+  "reviewed_monthly_max": 100000,
+  "money_decimal_places": 2,
+  "review_reason_max_length": 1000
+}

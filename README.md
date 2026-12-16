@@ -1,100 +1,93 @@
 # InsureInsight
 
-Individual NYU Database Systems project by Yueyi Li. Part IV connects the Parts I–III insurance database and trained models to a working Python application.
+[Part IV report](docs/Li_Part4_Report.docx) — generated from scripts/build_report.py.
 
-## What runs
+Individual NYU Database Systems project by Yueyi Li. One web interface connects the Parts I–III insurance model and trained models to the Part IV workflow. The database remains at 52 tables.
 
-Customers submit eight health indicators, receive a simulated monthly quote, and accept a reviewed proposal. Reviewers approve, modify or reject proposals and issue accepted demonstration policies. Policy creation is one PostgreSQL transaction. Administrators import public or synthetic documents, inspect ML classifications, verify topics and labels, and deploy validated retraining candidates or roll back a text model.
+## Two execution modes
 
-The health classifier estimates the source dataset's diabetes-status target. It does not predict general health, future disease incidence or insured loss. Pricing is an explicitly fictional rule; this application does not provide actuarially validated prices or real insurance decisions. Text analysis supports document organization and retrieval and never changes an applicant's health score or premium.
+- Public browser demonstration: https://yueyili128-stack.github.io/insureinsight-database-project/ . No password, no server charges. Select Customer, Reviewer or Admin. The frozen health forest runs in JavaScript; quote review and issuance are simulated in browser localStorage. Preloaded document search uses keyword matching. Model lab shows recorded evidence. This mode never writes PostgreSQL or runs training.
+- Full local application: http://127.0.0.1:8000 after startup. The same web interface uses authenticated FastAPI endpoints, actual PostgreSQL transactions, TF-IDF retrieval and a separate document-analysis/retraining worker. Browser role switches are unavailable here.
 
-## Connected web interface
+The legacy Streamlit interface has been removed. Only public or fictional demonstration data is allowed. Health scores estimate concurrent prediabetes/diabetes in the source dataset; pricing is a fictional classroom rule. Document topics never alter a customer's score or premium.
 
-GitHub Pages is a free, passwordless interactive browser demonstration: https://yueyili128-stack.github.io/insureinsight-database-project/. Open the website and choose Customer, Reviewer or Admin from the demo role selector. Submit eight fictional health indicators, create a simulated quote, review it, accept it and issue a simulated policy. Records persist only in this browser’s localStorage and can be reset or downloaded as JSON. This is not authentication or a database write. The exported frozen 160-tree forest runs directly in JavaScript; 516 Python/browser parity cases passed with maximum absolute probability error 2.22e-16. Documents use a preloaded 12-document library and browser keyword matching; the Model lab shows recorded evaluation/training evidence and never pretends to retrain.
+## Recommended startup: Docker
 
-The full local application at http://127.0.0.1:8000 retains authenticated Python API operations, actual PostgreSQL writes, TF-IDF retrieval, document analysis and worker retraining. No continuously hosted API or new Azure server is used. GitHub Pages cannot run Python or PostgreSQL. To preview browser mode locally, serve web/ as static files and append ?mode=demo.
+Install Docker Desktop and Python 3. In the project root:
 
-## Recommended local Docker startup
-
-Install Docker Desktop (Windows/macOS) or Docker Engine with Compose (Linux), then run from this project folder:
-
-```bash
+```powershell
 python scripts/configure_docker.py
 docker compose -f compose.fullstack.yaml up --build -d
 ```
 
-The setup script uses Python 3 standard-library modules only, prompts privately for an application password and generates a database password. It refuses to overwrite an existing `.env`. Open http://127.0.0.1:8000 and sign in with `customer`, `customer2`, `reviewer` or `admin` using the chosen password. The first build downloads dependencies and initializes the inherited database; allow several minutes. Check readiness with `docker compose -f compose.fullstack.yaml ps` and logs with `docker compose -f compose.fullstack.yaml logs --tail=100 api worker`.
+The configuration script prompts privately for a password and generates a database password. Existing .env is retained. Open http://127.0.0.1:8000 and use customer, customer2, reviewer or admin with the chosen password. Initial builds and database restoration can take several minutes. PostgreSQL is not published to the host; the API is bound to loopback. Never commit .env or runtime data.
 
-The API is loopback-only, PostgreSQL has no published port, and a separate worker shares durable database and object volumes. Stop with `docker compose -f compose.fullstack.yaml down`; do not add `-v`, which deletes persisted data. Start again with `docker compose -f compose.fullstack.yaml up -d` to inspect saved records. Never commit `.env` or runtime data. See `docs/Local_Startup.md` for a review checklist and persistence verification.
+Check: docker compose -f compose.fullstack.yaml ps
 
-The browser supports database-backed assessments, reviewed quotes, accepted policies, source-linked document retrieval, actual worker jobs and JSON/PDF quote downloads. The administrator's complete fictional case explicitly orchestrates delegated demo-customer actions and records an audit event. It is a classroom demonstration shortcut.
+Stop: docker compose -f compose.fullstack.yaml down
 
-## Start on Linux
+Restart: docker compose -f compose.fullstack.yaml up -d
 
-Use Python 3.12. Run from this folder:
+Never add -v during a normal shutdown: named volumes preserve the database, documents and trained artifacts. See docs/Windows_Docker_Check.md for the automated acceptance check:
+
+```powershell
+python scripts/docker_smoke.py
+```
+
+This exercises real workflow transactions, worker analysis/training, container restart and persistence. A PASS is recorded only after actual execution on your Docker Engine. No cloud hosting is required.
+
+## Alternative local startup
+
+Python 3.12 on Linux/WSL can use the included loopback-only native PostgreSQL launcher:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/run_local.py
+python scripts/run_api.py
 ```
 
-Choose a private password of at least 12 characters when prompted. Open http://127.0.0.1:8501. Demo accounts are `customer`, `customer2`, `reviewer`, and `admin`; all initially use the locally chosen password. These separate accounts demonstrate roles; this shared initial password is for a private classroom demonstration only. Existing accounts are not reset on restart. The launcher starts PostgreSQL, the worker and Streamlit and stops them when it exits. Runtime data persists under `runtime/`.
+On Windows, prefer Docker. An existing dedicated PostgreSQL database can also be selected through DATABASE_URL; psql must be installed. Initialization restores the inherited Part III snapshot into an empty database and applies the additive Part IV migration. It is not a migration tool for arbitrary databases.
 
-## Windows or an existing PostgreSQL server
+## Demonstration sequence
 
-Install Python 3.12, PostgreSQL client tools and Docker Desktop (or use a secured PostgreSQL 16 server). In PowerShell:
+1. Customer: enter eight fictional health inputs and coverage, then create a quote.
+2. Reviewer: approve, modify or reject with a reason. Original prices remain unchanged.
+3. Customer: accept an approved or modified quote within 30 days.
+4. Reviewer: issue the accepted policy. Repeating issuance returns the same policy.
+5. Local staff: import public/synthetic documents, wait for worker classification, then review topics and optional training labels. Customers retrieve only approved current versions.
+6. Local admin: at least five distinct current verified documents across two labels trigger a candidate training job. Inspect its validation result, then explicitly promote a passing model or roll back. The public browser never executes this step.
 
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:POSTGRES_PASSWORD = Read-Host 'Choose database password'
-docker compose up -d
-$env:DATABASE_URL = 'postgresql+psycopg://insureinsight:' + [uri]::EscapeDataString($env:POSTGRES_PASSWORD) + '@127.0.0.1:5432/insureinsight'
-python scripts/run_local.py
-```
+The shared web/assets/business_rules.json defines coverage, reviewed-price limits and expiry. Python Decimal and browser integer-cent pricing preserve monetary rounding. Source model thresholds and pricing bands remain frozen from Part III.
 
-Ensure `psql` is on PATH. Set a separate application password at the prompt. Do not publish either password. The launcher initializes an empty database from the retained Part III snapshot and applies the additive Part IV migration. Use a dedicated empty database; it is not a migration tool for arbitrary existing installations. Stop Docker later with `docker compose stop`.
+## Verification
 
-## Demonstrate the workflow
-
-1. Sign in as customer. Use BMI 26, age band 8, general health 3, physical activity Yes, lifetime cigarettes No and the three medical history fields No. Select the first supported insurance product and $100,000 coverage. Submit fictional data.
-2. Open Quotes. Sign out, sign in as reviewer, select the new quote, and approve it with a reason.
-3. Sign in as customer and accept the reviewed quote. Sign in as reviewer and issue the accepted policy. Inspect Policies for the saved contract and premium.
-4. As admin, open Documents and upload or paste a UTF-8 public or synthetic text of 20–100,000 characters, with a document key, title and provenance. The background worker classifies it and writes DocumentAnalysis to the database. Refresh and review it before customer retrieval.
-5. Review at least five distinct current documents across at least two verified medical labels to queue retraining automatically. Inspect the job result, validation metrics and model version. Deploy a passing candidate explicitly as admin. Select the original p3-v1 model to roll back. Synthetic examples in tests prove software behavior, not medical accuracy.
-
-Changed content under the same key creates a new immutable document version. Identical content is deduplicated. For automatic file intake, put UTF-8 `.txt` files into `runtime/inbox/`; the worker polls every two seconds and notices changed hashes. A standalone worker can run with `python scripts/worker.py`; `--once` supports a scheduler. Run only one local launcher per runtime directory.
-
-## Verify and inspect
+Install requirements-dev.txt for native tests and document tools, then run:
 
 ```bash
 python scripts/verify.py
-python scripts/benchmark.py
-python scripts/check_persistence.py
 node tests/browser_demo.test.mjs
+python scripts/check_persistence.py
+python scripts/benchmark.py
 ```
 
-The isolated verification and benchmark scripts run on Linux/WSL using native PostgreSQL; the application also supports Windows with an external database. Tests use an isolated temporary PostgreSQL database. Evidence is in `docs/`. UI screenshot reproduction additionally needs Playwright and a compatible Chromium browser: `pip install playwright`, `playwright install chromium`, then `python scripts/capture_demo.py`. The video is a labeled screenshot walkthrough; reproduce it with `python scripts/build_walkthrough.py` (requires ffmpeg). Set `CHROMIUM_PATH` only for a known local browser binary.
+The PostgreSQL integration suite includes the same 15 workflow boundary cases used by JavaScript. Browser model and pricing fixtures check 516 inputs against Python, including tree-split boundaries. These checks do not establish clinical or actuarial validity. Docker verification and browser UI verification are recorded separately from computational tests.
 
-## Files and continuity
+## Files and submissions
 
-- `app.py`, `insureinsight/`: actual interface, ORM services, inference, authorization and worker.
-- `sql/part4_migration.sql`: six additive tables; the inherited 46 tables become 52.
-- `scripts/`, `tests/`: startup, isolated verification, screenshot reproduction and measurements.
-- `docs/`: final report, architecture/schema diagrams and observed evidence.
-- `prior/part1`, `prior/part2`, `prior/part3`: retained final models, reports, schemas, public datasets and model artifacts. Part IV directly restores the Part III snapshot, loads its final health/text models and reuses its frozen pricing rule and validation corpus. Earlier package suffixes are retained historical filenames; the current submission is Part IV for fall 2026.
+- web/: the single interface, browser simulation engine and exported forest.
+- insureinsight/: FastAPI, ORM services, inference, authorization and worker.
+- sql/part4_migration.sql: six added tables over the inherited 46.
+- prior/: final Parts I–III models, schemas, public data, model artifacts and cloud evidence. Several Part III files are direct runtime dependencies; do not delete this folder.
+- docs/: report, design, test evidence and figures.
+- scripts/ and tests/: setup, verification and reproducibility tools.
 
-The final delivery intentionally uses local execution plus a passwordless browser demonstration. No new paid Part IV Azure hosting resources were created. Part II Azure Storage and Part III recorded cloud-analysis evidence remain in `prior/`; those artifacts do not imply an online Part IV API. Runtime data, credentials and database files are excluded from Git and submission. Dataset attribution remains in the retained data documentation.
+GitHub retains the complete source. The Brightspace ZIP is a slim report/evidence package and intentionally does not duplicate all source and raw datasets. The report clearly links to the repository. The full source release is separate and is the package to use for local Docker execution.
 
-## Operations and boundaries
+The identical CDC CSV is stored once at prior/part3/data/raw/cdc_indicators.csv. Run python scripts/restore_prior_data.py before independently executing the retained Part II collection scripts. Public-source attribution remains in prior/part3/data/Data_Sources.md and Sources.json.
 
-This is a local classroom application with application-level role checks, hashed passwords, parameterized ORM queries, integrity hashes and append-only audit records. The native development database uses loopback trust authentication; never expose it to a network. Production would need TLS, identity federation, individual credentials, database roles, global rate limiting, monitoring, legally reviewed underwriting and separately validated models. Do not enter real private health information.
+## Boundaries and backup
 
-For backup, stop the app and worker, use `pg_dump` on the application database, and copy `runtime/objects` and `runtime/models` together with the dump. Restore the dump into a dedicated empty database and restore these two directories under the same runtime. Treat backups as sensitive and encrypted. The included Part III snapshot restores the original baseline only, not subsequently created Part IV records.
+No paid Part IV server has been created. Earlier Part II Storage and Part III cloud analysis remain historical evidence. Public Pages uses browser storage only. A restart of the local API invalidates bearer sessions, so sign in again; database records remain.
 
-## Submission data deduplication
-
-The ZIP stores the identical full CDC CSV once at `prior/part3/data/raw/cdc_indicators.csv`. Before running the retained Part II scripts independently, run `python scripts/restore_prior_data.py` to recreate their original CSV path with an integrity-checked copy. Source metadata and cloud evidence retain their original historical paths. This does not affect Part IV execution.
+For a consistent backup, stop API and worker, use pg_dump for PostgreSQL, and retain the matching object/model volume. Restore into a dedicated empty database. Production would require individual credentials, identity federation, stronger database permissions, managed backups, monitoring and separately validated models.

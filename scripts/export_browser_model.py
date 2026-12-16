@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,json,hashlib
 import numpy as np,pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from insureinsight.inference import initial_model,FEATURES,SELECTION
+from insureinsight.inference import initial_model,FEATURES,SELECTION,assess,calculate
 root=Path(__file__).resolve().parents[1];m=initial_model('health')
 trees=[]
 for est in m.estimators_:
@@ -19,6 +19,11 @@ for threshold in sorted(set(t for tree in trees for f,t in zip(tree['feature'],t
  for val in [threshold,np.nextafter(np.float32(threshold),np.float32(-np.inf)).item(),np.nextafter(np.float32(threshold),np.float32(np.inf)).item()]:
   if 12<=val<=70:samples.append(dict(BMI=val,Age=8,GenHlth=3,PhysActivity=1,Smoker=0,HighBP=0,HighChol=0,HeartDiseaseorAttack=0))
 probs=m.predict_proba(pd.DataFrame(samples)[FEATURES])[:,1]
-(root/'tests/browser_parity.json').write_text(json.dumps([{'inputs':v,'expected':float(p)} for v,p in zip(samples,probs)]))
+fixtures=[]
+for i,(v,p) in enumerate(zip(samples,probs)):
+ score=assess(v)[1]; coverage=[1000,1005,1015,100000,999999.99,1000000][i%6]
+ band,base,rate,monthly=calculate(score,coverage)
+ fixtures.append({'inputs':v,'expected':float(p),'coverage':coverage,'pricing':{'score':float(score),'band':band,'base_monthly':float(base),'adjustment':float(rate),'suggested_monthly':float(monthly)}})
+(root/'tests/browser_parity.json').write_text(json.dumps(fixtures))
 docs=json.loads((root/'prior/part3/data/business_documents.json').read_text());(root/'web/assets/demo_documents.json').write_text(json.dumps(docs))
 print('Exported',len(trees),'trees;',len(samples),'parity cases')
