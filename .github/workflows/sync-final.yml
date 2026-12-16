@@ -30,6 +30,7 @@ jobs:
                   rel=PurePosixPath(info.filename)
                   if rel.is_absolute() or '..' in rel.parts or rel.parts[0] in {'.git','runtime','.venv'} or rel.name=='.env':
                       raise SystemExit('Unsafe patch path')
+                  if rel.parts[0]=='.github': continue
                   path=Path(str(rel));path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(z.read(info))
           for obsolete in ['app.py','scripts/run_local.py','scripts/capture_demo.py','Li_Part4_Report.docx']:
               Path(obsolete).unlink(missing_ok=True)
