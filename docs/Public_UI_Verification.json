@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "scope": "Existing published browser demonstration; latest source synchronization not yet verified",
+  "scope": "Post-deployment public browser demonstration verified after source synchronization",
   "url": "https://yueyili128-stack.github.io/insureinsight-database-project/",
-  "case": "Q-4 / P4-4",
+  "case": "Q-1 / P4-1",
   "score_display": "6.57%",
   "source_monthly": 100,
   "reviewed_monthly": 95,
@@ -16,14 +16,14 @@
     "Refresh retained same policy",
     "Document keyword search",
     "Full-text and provenance inspection",
-    "Recorded-only model evidence clearly labeled"
+    "Recorded-only model evidence clearly labeled",
+    "JSON record download",
+    "Demo reset returned quote count to zero"
   ],
   "not_tested": [
-    "Reset (pre-existing user demo records preserved)",
-    "JSON download",
-    "Latest shared-rule boundary cases in deployed UI"
+    "All boundary cases through live UI (covered by paired engine tests)"
   ],
-  "evidence": "docs/screenshots/15_public_policy.png",
+  "evidence": "docs/screenshots/16_published_policy.jpg",
   "storage": "Browser localStorage, not PostgreSQL",
-  "release_observation": "Published overview still shows old 38-test/Streamlit description."
+  "release_observation": "Published overview shows 39/39; legacy Streamlit interface statement removed."
 }

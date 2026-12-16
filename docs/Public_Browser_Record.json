@@ -1,0 +1,29 @@
+{
+  "mode": "Browser-only simulation",
+  "quote_id": 1,
+  "inputs": {
+    "BMI": 26,
+    "Age": 8,
+    "GenHlth": 3,
+    "PhysActivity": 1,
+    "Smoker": 0,
+    "HighBP": 0,
+    "HighChol": 0,
+    "HeartDiseaseorAttack": 0
+  },
+  "coverage": 100000,
+  "score": 0.065708,
+  "band": "LOW",
+  "base_monthly": 100,
+  "adjustment": 0,
+  "suggested_monthly": 100,
+  "model": "p3-health-v2",
+  "rule": "SIM-2026-H2",
+  "decision": "MODIFY",
+  "accepted": true,
+  "contract_id": 1,
+  "storage": "Browser localStorage; no PostgreSQL write",
+  "created_at": "2026-12-16T23:34:50.552Z",
+  "approved_monthly": 95,
+  "review_reason": "Fictional post-deployment verification."
+}

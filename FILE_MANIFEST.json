@@ -52,8 +52,8 @@
     "sha256": "b7c7046e24673e1f29a0f97767543d87372e4edb76a63f4b8eec2df5003fb3f7"
   },
   "docs/Delivery_Checklist.md": {
-    "bytes": 1357,
-    "sha256": "dcfb0bb03929b6c22e165c26d84084000dd5806fa123ba2458a9cf4ee6f5e8d1"
+    "bytes": 1468,
+    "sha256": "51cddf9ce6e411067a268ec6dc7e8f332f0e604a1502dbc87fde53ecb2b170e3"
   },
   "docs/Deployment_Status.json": {
     "bytes": 1177,
@@ -64,8 +64,8 @@
     "sha256": "e41032796aec1941072881f4488558f2cd86da67202034a91961a9f0da87edaf"
   },
   "docs/Li_Part4_Report.docx": {
-    "bytes": 398158,
-    "sha256": "fc58fbae90df9e8bc8aecfd91bd0d8a4d43f7e5ed9b1b76ab30d3fecfb8194d6"
+    "bytes": 394288,
+    "sha256": "81022ec31d13b1f90fc359b368429b5e06571461dacc56dceb26e419c0b7742d"
   },
   "docs/Local_Startup.md": {
     "bytes": 2638,
@@ -75,9 +75,13 @@
     "bytes": 528,
     "sha256": "bd20682d8e0666db3894150f5fb6d5c036732b4dcb9b7c6ade1ed37d0d0d06cd"
   },
+  "docs/Public_Browser_Record.json": {
+    "bytes": 664,
+    "sha256": "5491b8329a98b855ce5ee246537f897f6e871f7dbaba05f8c4ecbce7a9b93841"
+  },
   "docs/Public_UI_Verification.json": {
-    "bytes": 1017,
-    "sha256": "3c6c708aef152b983fd07c4b3964ced6375aa3648b06aed61efbba4921b3f553"
+    "bytes": 1043,
+    "sha256": "3d1405595b2107f4d7b6953a0319464d32381937e78abc340c866bb116de17f9"
   },
   "docs/Submission_Checklist.md": {
     "bytes": 1394,
@@ -194,6 +198,10 @@
   "docs/screenshots/15_public_policy.png": {
     "bytes": 88178,
     "sha256": "c9c06adb0b34684f5ea1a57d953329fa2f6c236673891d26421a1ecc1b78de4b"
+  },
+  "docs/screenshots/16_published_policy.jpg": {
+    "bytes": 84833,
+    "sha256": "74e70e2e6967a467edf7979d6d571e8c681944c66f23dad7de5eee69bfd23f6f"
   },
   "docs/test_results.txt": {
     "bytes": 4426,
@@ -768,8 +776,8 @@
     "sha256": "0f7f47193c8cf750204572e27dd6306954544d03ef7ab2ba68ae6a97cf88968f"
   },
   "scripts/build_report.py": {
-    "bytes": 15097,
-    "sha256": "84940a0114a57bd3d80582988504b781d0445355dafa2e2fd21b13f9cac395c9"
+    "bytes": 15181,
+    "sha256": "d666849fde2810f4f9d865f3d73c864548f7bf228e605be0899a657d5a2a558a"
   },
   "scripts/build_walkthrough.py": {
     "bytes": 2136,
@@ -796,8 +804,8 @@
     "sha256": "95bd388de3bb790fa019d8f44a2d36763c575aa9bf4f6bb79a5291f14237779f"
   },
   "scripts/package.py": {
-    "bytes": 3069,
-    "sha256": "e1a5943ac85ca6e8aa78b7f4c8b49db3d606d87f14736be560ae04872fa2e176"
+    "bytes": 3000,
+    "sha256": "5e73c7bd1749b2103b997358f99f62340026d6dd040d57d92072522f347e49c0"
   },
   "scripts/restore_prior_data.py": {
     "bytes": 719,
@@ -852,8 +860,8 @@
     "sha256": "4e5c670866d667df761754a5ae49cf6696214e107afa4e7276266baeef5db7c0"
   },
   "web/app.mjs": {
-    "bytes": 38604,
-    "sha256": "b6f0dfd68d4ec3bc02428226d41597e85bd2a113f55ad89b1c95be2df33138c3"
+    "bytes": 38448,
+    "sha256": "31238c0f079634f25e34bfb09426675bb384a807689a633fad68204d3362bcd2"
   },
   "web/assets/02_assessment_quote.png": {
     "bytes": 61446,
