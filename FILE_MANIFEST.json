@@ -65,7 +65,7 @@
   },
   "docs/Li_Part4_Report.docx": {
     "bytes": 644084,
-    "sha256": "9036414801dbad187a5338db806ef12e4f27906f02166f5e5f798e1d723f275a"
+    "sha256": "e9cad4987d09a78d1304648070a22b6540a2350acefac74f118d105281ecf572"
   },
   "docs/Local_Startup.md": {
     "bytes": 2638,
@@ -876,8 +876,8 @@
     "sha256": "4e5c670866d667df761754a5ae49cf6696214e107afa4e7276266baeef5db7c0"
   },
   "web/app.mjs": {
-    "bytes": 38448,
-    "sha256": "31238c0f079634f25e34bfb09426675bb384a807689a633fad68204d3362bcd2"
+    "bytes": 41033,
+    "sha256": "debd3331176cba70833f61186e5e4cc0a14fb34e79ca0909b5554c3b2cb81244"
   },
   "web/assets/02_assessment_quote.png": {
     "bytes": 61446,
@@ -936,11 +936,11 @@
     "sha256": "acc9f76b699a7ce18e141de391ece3294d96f2f0a2f9349b620353e193a15c17"
   },
   "web/index.html": {
-    "bytes": 2082,
-    "sha256": "e54cca343c6d809d0f43e69e51b38f91ec46f6d282e741600e125099cfd51f9f"
+    "bytes": 2079,
+    "sha256": "ac70d79f15c0251714491215b9e868d47a5153e01c37822df26256230ee4e69b"
   },
   "web/style.css": {
-    "bytes": 15293,
-    "sha256": "ff42d2bfcdff3c4abdfb52d42813a297c014148f4ec76fb0e644329113b28a84"
+    "bytes": 16888,
+    "sha256": "b32ffc9251bb9ed7a25da06b9e99c65d95f8648ff2dea54e58fbb3071967e384"
   }
 }
