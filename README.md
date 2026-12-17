@@ -2,7 +2,7 @@
 
 [Part IV report](docs/Li_Part4_Report.docx) — generated from scripts/build_report.py.
 
-Individual NYU Database Systems project by Yueyi Li. One web interface connects the Parts I–III insurance model and trained models to the Part IV workflow. The database remains at 52 tables.
+Individual NYU Database Systems project. One web interface connects the Parts I–III insurance model and trained models to the Part IV workflow. The database remains at 52 tables.
 
 ## Two execution modes
 
