@@ -91,3 +91,7 @@ The identical CDC CSV is stored once at prior/part3/data/raw/cdc_indicators.csv.
 No paid Part IV server has been created. Earlier Part II Storage and Part III cloud analysis remain historical evidence. Public Pages uses browser storage only. A restart of the local API invalidates bearer sessions, so sign in again; database records remain.
 
 For a consistent backup, stop API and worker, use pg_dump for PostgreSQL, and retain the matching object/model volume. Restore into a dedicated empty database. Production would require individual credentials, identity federation, stronger database permissions, managed backups, monitoring and separately validated models.
+
+### Reproduce the final database evidence
+
+On Linux or WSL with requirements.txt installed, run `python scripts/capture_database_evidence.py`. It uses an isolated temporary native PostgreSQL database, executes the real workflow services, and writes the joined SQL, raw output and structured evidence to docs/. It does not connect to the owner Docker instance. The report distinguishes this fresh run from docker_acceptance.json.

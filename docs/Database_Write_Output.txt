@@ -1,0 +1,23 @@
+ACTUAL POSTGRESQL QUERY RESULT
+Environment: isolated native PostgreSQL
+Method: business-service writes, then joined SQL read
+
+Before: matching submission audit events = 0
+After: 1 joined customer-to-policy row
+
+customer_id               22
+application_id            21
+assessment_id             21
+quote_id                  21
+contract_id               21
+health_score              0.065708
+coverage_usd              100000.00
+original_monthly_usd      100.00
+reviewed_monthly_usd      95.00
+annual_premium_usd        1140.000000
+policy_status             ACTIVE
+
+Events: ACCEPTED, ISSUED
+
+PASS: original 100; reviewed 95; annual 1140.
+Independent from owner-run Docker contract 21.

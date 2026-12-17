@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-12-17T02:30:05.088413+00:00",
+  "environment": "Isolated native PostgreSQL; actual business-service transactions and SQL query, not browser simulation or user Docker",
+  "before_matching_submit_events": 0,
+  "after_joined_rows": 1,
+  "request_key": "report-evidence-cdfc6851-5f57-4636-b198-80831bb1284c",
+  "input": {
+    "BMI": 26,
+    "PhysActivity": 1,
+    "Smoker": 0,
+    "Age": 8,
+    "HighBP": 0,
+    "HighChol": 0,
+    "HeartDiseaseorAttack": 0,
+    "GenHlth": 3
+  },
+  "query_parameters": {
+    "quote_id": 21
+  },
+  "query_sha256": "52eaeb7a236a80c3de2ac0dcf14dd4b054ccf6698f4299c4bb72e32babcfe91e",
+  "result": {
+    "customer_id": 22,
+    "application_id": 21,
+    "assessment_id": 21,
+    "quote_id": 21,
+    "contract_id": 21,
+    "health_score": "0.065708",
+    "coverage_usd": "100000.00",
+    "original_monthly_usd": "100.00",
+    "reviewed_monthly_usd": "95.00",
+    "annual_premium_usd": "1140.000000",
+    "policy_status": "ACTIVE"
+  },
+  "application_events": [
+    {
+      "event_type": "ACCEPTED",
+      "contract_id": null
+    },
+    {
+      "event_type": "ISSUED",
+      "contract_id": 21
+    }
+  ],
+  "scope": "Fresh service-level rerun. The separate docker_acceptance.json records owner-run Docker persistence."
+}
