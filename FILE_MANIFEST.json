@@ -76,8 +76,8 @@
     "sha256": "e41032796aec1941072881f4488558f2cd86da67202034a91961a9f0da87edaf"
   },
   "docs/Li_Part4_Report.docx": {
-    "bytes": 696170,
-    "sha256": "b7a557f79bc8ef4f2aa49532ed24e5cb1ab554c477f95a048d4b9349a505dfe1"
+    "bytes": 696223,
+    "sha256": "e7608d819b16c7e21e0d1372ee0a65ec34b7eea413dcb380387204c5e9b70c54"
   },
   "docs/Local_Startup.md": {
     "bytes": 2638,
@@ -824,8 +824,8 @@
     "sha256": "883fefa8bfebdd5d2b0dcf494d50624dab6bbbff4534b0c0ac1bf89de5f58d54"
   },
   "scripts/build_report.py": {
-    "bytes": 25155,
-    "sha256": "be7a5e5f26975271e986ca1c9097cfea6760111affc3f38847f3a8032305a258"
+    "bytes": 25306,
+    "sha256": "8163e07da1240bd6fadde3d84d192c3e71db37057171362825796e9cec4c4f8a"
   },
   "scripts/build_walkthrough.py": {
     "bytes": 2136,
