@@ -64,8 +64,8 @@
     "sha256": "e41032796aec1941072881f4488558f2cd86da67202034a91961a9f0da87edaf"
   },
   "docs/Li_Part4_Report.docx": {
-    "bytes": 644084,
-    "sha256": "e9cad4987d09a78d1304648070a22b6540a2350acefac74f118d105281ecf572"
+    "bytes": 604226,
+    "sha256": "daff442b9b2b03cf3e10d1dd4c6048d454c82fbb2f924bccf37ca3e81801b2bc"
   },
   "docs/Local_Startup.md": {
     "bytes": 2638,
@@ -218,6 +218,14 @@
   "docs/screenshots/16_published_policy.jpg": {
     "bytes": 84833,
     "sha256": "74e70e2e6967a467edf7979d6d571e8c681944c66f23dad7de5eee69bfd23f6f"
+  },
+  "docs/screenshots/17_ux_assessment.jpg": {
+    "bytes": 98691,
+    "sha256": "b6f0a97407711b4b926ae775b66147080a293e5fd2b2f8a34dc8e0bf24863169"
+  },
+  "docs/screenshots/18_ux_policy.jpg": {
+    "bytes": 39276,
+    "sha256": "1b5ba5375c6f33eb6ce2bd8a9dfd2462e103f0c34ab5911fa3f71167efe93d91"
   },
   "docs/test_results.txt": {
     "bytes": 4426,
@@ -792,8 +800,8 @@
     "sha256": "0f7f47193c8cf750204572e27dd6306954544d03ef7ab2ba68ae6a97cf88968f"
   },
   "scripts/build_report.py": {
-    "bytes": 15762,
-    "sha256": "65c0a94c57b7d6fd90868e1fa1854bac5df7460ec214fed121f2ce8614065dfe"
+    "bytes": 15879,
+    "sha256": "487f9903b8c6ffdc180c993c63ab446dcf2908cb2b1f635b7786d2119a91beaa"
   },
   "scripts/build_walkthrough.py": {
     "bytes": 2136,
@@ -936,8 +944,8 @@
     "sha256": "acc9f76b699a7ce18e141de391ece3294d96f2f0a2f9349b620353e193a15c17"
   },
   "web/index.html": {
-    "bytes": 2079,
-    "sha256": "ac70d79f15c0251714491215b9e868d47a5153e01c37822df26256230ee4e69b"
+    "bytes": 2095,
+    "sha256": "52c5d7215ebfaa58e127d956d75c5f00d77b0f647b7f193fbca4691a1e7eeddf"
   },
   "web/style.css": {
     "bytes": 16888,
