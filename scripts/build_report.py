@@ -1,128 +1,67 @@
-"""Single source for the concise, evidence-based English Part IV report."""
+"""Update the user-edited report while preserving its text, styles and layout."""
 from pathlib import Path
-import json
 from docx import Document
-from docx.shared import Inches,Pt,RGBColor
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs'
-db_evidence=json.loads((D/'Database_Write_Evidence.json').read_text())
-doc=Document();s=doc.sections[0]
-s.page_width=Inches(8.5);s.page_height=Inches(11);s.top_margin=s.bottom_margin=Inches(.75);s.left_margin=s.right_margin=Inches(.85)
-for name in ['Normal','Title','Heading 1','Heading 2','Caption']:
- st=doc.styles[name];st.font.name='Times New Roman';st.font.color.rgb=RGBColor(0,0,0);st.font.size=Pt(12 if name=='Normal' else 18 if name=='Title' else 15 if name=='Heading 1' else 12)
- st.paragraph_format.space_after=Pt(6);st.paragraph_format.line_spacing=1.06
-for border in doc.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):border.set(qn('w:val'),'nil')
-f=s.footer.paragraphs[0];f.alignment=1;field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');f._p.append(field)
-def p(t):doc.add_paragraph(t)
-def h(t):doc.add_heading(t,1)
-def page(t):
- h(t);doc.paragraphs[-1].paragraph_format.page_break_before=True
-def img(name,width=6.5):doc.add_picture(str(D/name),width=Inches(width))
-def code(t):
- par=doc.add_paragraph();run=par.add_run(t);run.font.name='Courier New';run.font.size=Pt(9);par.paragraph_format.line_spacing=1.0
-def link(label,url,prefix=''):
- par=doc.add_paragraph();par.add_run(prefix).bold=True;a=OxmlElement('w:hyperlink');a.set(qn('r:id'),par.part.relate_to(url,'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',is_external=True));r=OxmlElement('w:r');pr=OxmlElement('w:rPr');color=OxmlElement('w:color');color.set(qn('w:val'),'000000');pr.append(color);r.append(pr);t=OxmlElement('w:t');t.text=label;r.append(t);a.append(r);par._p.append(a)
-link('https://github.com/yueyili128-stack/insureinsight-database-project','https://github.com/yueyili128-stack/insureinsight-database-project','GitHub Link: ')
-link('https://yueyili128-stack.github.io/insureinsight-database-project/','https://yueyili128-stack.github.io/insureinsight-database-project/','Live Demo: ')
-doc.add_heading('InsureInsight: Part IV',0)
-p('End-to-End Insurance Workflow and Data-Driven Database Application')
-p('Yueyi Li\nNYU Database Systems\nIndividual project, Fall 2026')
-h('Background and goal')
-p('I built InsureInsight to connect health assessment, simulated pricing, human review and policy issuance. A separate pipeline manages reference documents and trains text classifiers. Both workflows use a relational database to preserve decisions and model history.')
-h('Connection to Parts I–III')
-p('Part I defines insurance entities; Part II links structured records to documents; Part III supplies the 46-table physical database, models, pricing rule and cloud evidence. Part IV adds six workflow tables, SQLAlchemy ORM integration, transactions, background jobs and the interface.')
-h('Two execution modes, one primary interface')
-p('The password-free public website runs the exported health model and stores simulated quotes and policies in the browser. Role switching demonstrates the workflow; document search covers twelve preloaded references, and Model lab shows recorded results.\nLocal Docker runs the complete API, PostgreSQL and worker, with login, database persistence, text analysis and candidate training. See README.md for startup instructions.')
-page('Business use cases')
-p('Customer, Reviewer and Admin perform five main functions in the local system. The public website demonstrates the insurance workflow with browser records.')
-doc.add_heading('Submit a health assessment',2)
-p('The customer submits eight health indicators and a coverage request. The system validates the inputs and saves the survey, assessment, application and quote together.')
-doc.add_heading('Review a quote',2)
-p('A reviewer approves, adjusts or rejects a quote with a recorded reason. The original proposal is preserved; rejection prevents acceptance and issuance.')
-doc.add_heading('Accept and issue a policy',2)
-p('The customer accepts the reviewed quote, and a reviewer issues the policy within the 30-day window. Issuance saves the policy and related records together; repeated requests return the existing policy.')
-doc.add_heading('Analyze and retrieve documents',2)
-p('A reviewer or administrator imports sourced text for worker analysis and content verification. Approved current documents become searchable with full text and history.')
-doc.add_heading('Train and publish a candidate',2)
-p('The worker trains and validates a candidate from verified labels. An administrator controls publication and rollback; unsuccessful candidates leave the active model unchanged.')
-page('Health assessment and simulated pricing')
-p('The customer enters eight indicators: BMI, physical activity, lifetime smoking history, age band, high blood pressure, high cholesterol, heart disease or attack history, and self-reported general health. Age is a category such as 55–59 years, not an exact age. The supported demonstration ranges are BMI 12–70 and coverage USD 1,000–1,000,000. Missing, invalid or non-finite inputs stop the assessment.')
-p('The diabetes-status score estimates current prediabetes or diabetes in the source dataset. It is not a diagnosis, general health rating or future disease forecast. The existing p3-health-v2 random forest has 160 trees, maximum depth 10 and minimum leaf size 40. Part III final-test results are AUC 0.828835, average precision 0.423234 and Brier score 0.095621. Part IV uses this frozen model without retraining it.')
-p('The initial premium comes from the fictional SIM-2026-H2 rule. The base is USD 100 per month for USD 100,000 coverage. A score rounded to six decimals selects a 0%, 10% or 20% adjustment using thresholds 0.123178 and 0.283184. Monetary calculations use half-up rounding. Shared limits and paired tests keep Python and browser results consistent.')
-img('screenshots/17_ux_assessment.jpg',5.5)
-p('Figure 1. The eight inputs produce a 6.57% diabetes-status score and USD 100 proposed monthly premium for USD 100,000 coverage. Age band 8 means 55–59 years; the displayed explanation defines what the score measures.')
-page('Review, acceptance and policy issuance')
-p('The system generates an initial simulated premium. A reviewer approves it, changes the monthly amount or rejects it, with a recorded reason. Only the customer who owns the application can accept the reviewed amount. A reviewer can then issue the policy within the 30-day quote window. Reviewed monthly premiums must be positive, no greater than USD 100,000, and have at most two decimal places.')
-p('Submission saves the survey, assessment, application, original quote and audit event in one transaction. Issuance locks the quote and creates the contract, benefit, owner/payer/insured records, annualized premium and audit events together. A failed transaction rolls back its changes; a repeated or concurrent issuance request returns the existing policy. The interface displays the current step, next role action and expandable review details.')
-img('screenshots/18_ux_policy.jpg',6.4)
-p('Figure 2. Browser case Q-5/P4-5 shows a USD 100,000 coverage amount, USD 95 reviewed monthly premium and USD 1,140 annualized premium. All five workflow steps are complete.')
-p('The reviewer manually reduced USD 100 to USD 95 to test modification; the USD 5 change has no actuarial or model basis. Browser issuance is simulated. The next page verifies actual database records.')
-page('Database write evidence')
-p('An isolated PostgreSQL run executed submission, modification, acceptance and issuance. A joined query confirmed the customer-to-policy relationship and stored premiums: USD 100 original monthly, USD 95 reviewed monthly and USD 1,140 annual.')
-img('diagrams/database_write_evidence.png',4.7)
-p('Figure 3. Actual PostgreSQL query output: the joined row links customer 22 to application, assessment, quote and contract 21. Acceptance and issuance events are recorded. This figure is rendered from the saved raw query output.')
-p('The request key had no submission event before execution and one linked policy row afterward. Database_Write_Query.sql and Database_Write_Output.txt retain the evidence; scripts/capture_database_evidence.py reproduces it.')
-p('This run and the Docker check used separate databases, despite identical numeric IDs. The joined query verifies stored relationships; docker_acceptance.json verifies persistence after container recreation.')
-page('Operational workflows and responsibilities')
-img('diagrams/dual_workflow.png',6.7)
-p('Figure 4. Two separate workflows identify the responsible roles, required decisions and failure branches. The insurance path ends in a policy; the text path ends in an administrator-controlled model release.')
-p('The health model supplies the score, the pricing rule supplies the initial premium, and the reviewer sets the reviewed amount. Customer acceptance precedes issuance. Text analysis never changes health scores or premiums.')
-page('Document processing and governed retraining')
-p('A reviewer or administrator imports public or synthetic UTF-8 text with a stable document key, title and source. The system checks for duplicate content and stores changed text as a new version. It queues an analysis job for the separate worker, which verifies content integrity and records the classification and model version. An inbox watcher also detects new or changed local text files.')
-p('The text model uses TF-IDF features and LinearSVC to classify five medical-abstract categories. Separate keyword rules suggest business topics. A reviewer confirms the content and may assign a training label. Customers can retrieve only approved current documents, including their full text and source. Local retrieval uses TF-IDF; the public demonstration searches its preloaded references by keyword.')
-p('Training starts when at least five distinct current approved documents have verified labels spanning two or more classes. The worker adds them to the original 5,991 training rows and evaluates the candidate on a fixed 1,498-row validation set. Duplicate text and protected validation/test content are rejected. A candidate passes only if macro-F1 declines by no more than 0.02. Passing creates a publishable version; an administrator must still promote it. Failed or rejected candidates retain the active model, and rollback selects an earlier validated version.')
-img('screenshots/13_api_document_source.png',5.7)
-p('Figure 5. The local document viewer exposes the source and full text behind an analysis, allowing the reviewer to inspect the content before approval.')
-page('Program modules and query optimization')
-p('HTTP requests enter through insureinsight/api.py. This module validates request bodies, checks the session and returns results to the interface. Business services perform the requested operations.')
-p('Database changes are coordinated by service.py: submission, review, acceptance and issuance each follow defined transaction rules. db.py maps all 52 tables through SQLAlchemy and creates database sessions. security.py checks the current user, role and required permissions.')
-p('Model operations are separated by purpose. inference.py validates health inputs, checks the frozen model and calculates the score and initial premium. pipeline.py manages document versions, retrieval, verified labels and candidate evaluation. worker.py processes these durable jobs outside the HTTP request.')
-p('The interface in web/app.mjs calls the API in local mode. On GitHub Pages, demo-engine.mjs runs the exported forest and simulated workflow. scripts/benchmark.py measures equivalent query results; scripts/docker_smoke.py verifies the local full-stack sequence.')
-doc.add_heading('Replace repeated per-row reads with a joined projection',2)
-p('The baseline queries related data separately for each quote, creating repeated database round trips. Workflow.list_quotes selects the required fields through joins and event subqueries while retaining authorization. The condensed excerpt below shows its relationship pattern; the complete method also returns prices, review decisions and workflow status.')
-code("select(Q.id, A.id, C.display_name, H.probability)\n  .join(A, A.id == Q.application_id)\n  .join(C, C.id == A.customer_id)\n  .join(H, H.id == Q.assessment_id)\n  .outerjoin(R, R.quote_id == Q.id)\n  # Customer ownership filter and bounded ordering follow.")
-img('diagrams/query_optimization.png',6.2)
-p('Figure 6. For 50 identical records, joined reads reduced SELECT statements from 203 to 2 and median elapsed time from 70.58 to 2.54 ms. Seven warm local runs per method returned matching IDs, scores and premiums. Source: orm_benchmark.json.')
-p('Joined reads avoid repeated per-record lookups in this workload; the benchmark does not establish production scalability.')
-page('Architecture and relational integration')
-img('diagrams/architecture.png',4.6)
-p('Figure 7. The local application connects the interface, API, database and worker. The public website provides a separate browser simulation of the insurance workflow.')
-p('The API authenticates requests and calls business services. PostgreSQL stores business records, document metadata, audit events and queued jobs; the worker analyzes text and trains candidates. Retained volumes preserve records, documents and models.')
-p('Six tables extend the inherited schema. AppUser supports authentication and roles; ApplicationEvent records workflow actions; DocumentVersion tracks document content and review; PipelineJob tracks queued work; ModelDeployment records the active model; AuditEvent records auditable operations. The original schema documentation retains the full 52-table design.')
-p('Both workflows validate data, produce scores or topics, require human review and record decisions. The following four domains explain these responsibilities.')
-page('Four-domain reference architecture')
-doc.add_heading('Business domain',2)
-p('The system connects coverage requests to reviewed quotes and policies, and provides approved reference documents. Customer, Reviewer and Admin have distinct responsibilities. Success means a correct, traceable workflow; pricing remains illustrative.')
-doc.add_heading('Application domain',2)
-p('One interface supports browser demonstration and local operation. The local API, business services and worker enforce permissions, transactions and safe repeated requests. Public role switching grants no backend access.')
-doc.add_heading('DIKW domain',2)
-p('Data comprises surveys and versioned text. Information comprises validated features, scores, topics and model lineage. Knowledge comes from reviewed content and evaluation. Wisdom appears in human quote and model-release decisions. Text analysis remains separate from pricing.')
-doc.add_heading('Infrastructure domain',2)
-p('Docker runs FastAPI, PostgreSQL and the worker with persistent volumes. GitHub stores code; GitHub Pages hosts the free demo. Part II Azure Storage and Part III cloud-analysis evidence are retained. Part IV requires no hosted cloud API.')
-doc.add_heading('Principles and delivery method',2)
-p('Automation handles validation, analysis and eligible training; people approve premiums, acceptance and model releases. Versions, hashes and proposal snapshots ensure traceability. Delivery uses the inherited schema, additive migrations and acceptance checks; operations support rollback.')
-doc.add_heading('Governance and lifecycle',2)
-p('Input checks, role permissions, audit events and model validation govern operation. Recovery requires consistent database and file backups. Production retention, fairness thresholds and external clinical or actuarial validation remain future work.')
-page('Core data relationships and verification')
-img('diagrams/core_relationships.png',6.0)
-p('Figure 8. Core relationships connect applications to assessments, quotes and policies, and document versions to stored objects and analyses. ModelVersion records health and text versions separately. Detailed keys remain in the full ER model.')
-doc.add_heading('Verification summary',2)
-p('Verification covers workflow correctness, model/pricing consistency, database persistence and query efficiency.')
-p('All 39 PostgreSQL integration tests passed, covering permissions, ownership, invalid input, review order, duplicate/concurrent issuance, transaction rollback, document versioning, retrieval and model deployment. Fifteen shared workflow scenarios check Python/browser behavior. All 516 score-and-price cases matched, including boundary values and rounding, with probability differences below 1e-12.')
-p('The owner-run Docker check passed on 2026-12-16. Quote/contract 21 and its USD 95 reviewed monthly premium survived container recreation with retained volumes. The worker analyzed five documents and completed training job 6. Candidate macro-F1 was 0.764313 versus baseline 0.764799: a small decline within the 0.02 gate. This confirms that training and validation ran successfully, not that accuracy improved. Publication remained manual.')
-p('The 50-record query benchmark returned the same IDs, scores and prices with 203 versus 2 SELECT statements. Median times were 70.58 and 2.54 ms across seven warm runs. The result supports the specific joined-read optimization; it does not measure production traffic.')
+from docx.shared import Inches
+from PIL import Image,ImageDraw,ImageFont
+ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs';S=D/'screenshots'
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',22) if Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf').exists() else ImageFont.load_default()
+def image(n):return Image.open(S/n).convert('RGB')
+def fit(im,w):return im.resize((w,round(im.height*w/im.width)),Image.Resampling.LANCZOS)
+def label(canvas,xy,text):ImageDraw.Draw(canvas).text(xy,text,fill='black',font=font)
+# Screenshots are cropped and arranged, never redrawn or altered.
+cards=[image('report_'+n+'.jpg').crop((812,438,1144,1094)) for n in ('low','medium','high')]
+canvas=Image.new('RGB',(1036,704),'white')
+for k,(im,title) in enumerate(zip(cards,['(a) Low band','(b) Medium band','(c) High band'])):
+ x=k*348;label(canvas,(x+4,5),title);canvas.paste(im,(x,40))
+canvas.save(S/'report_health_comparison.jpg',quality=95)
+review=image('report_review.jpg');accept=image('report_accept.jpg');issued=image('report_issued.jpg')
+roles=[image('report_role_reviewer.jpg'),image('report_role_customer.jpg')]
+canvas=Image.new('RGB',(1692,1510),'white')
+for k,(im,title) in enumerate([(review,'(a) Reviewer: adjust and save'),(accept,'(b) Customer: accept reviewed premium')]):
+ x=k*858;label(canvas,(x+5,5),title);canvas.paste(roles[k],(x,40));canvas.paste(im,(x,190))
+label(canvas,(5,835),'(c) Reviewer: issued policy for the same quote')
+canvas.paste(fit(issued.crop((0,160,834,501)),1550),(50,880))
+canvas.save(S/'report_workflow_sequence.jpg',quality=95)
+base=Document(D/'Report_Base.docx')
+# Retain the uploaded report's existing local document-viewer screenshot.
+rid=base.inline_shapes[4]._inline.graphic.graphicData.pic.blipFill.blip.embed
+blob=base.part.related_parts[rid].blob
+(S/'report_local_document.png').write_bytes(blob)
+local=fit(image('report_local_document.png'),850)
+search=fit(image('report_search.jpg').crop((510,322,850,1050)),420)
+source=fit(image('report_source.jpg'),850)
+h=max(45+local.height+65+source.height,45+search.height)+15
+canvas=Image.new('RGB',(1300,h),'white')
+label(canvas,(5,5),'(a) Local document viewer')
+canvas.paste(local,(0,45))
+label(canvas,(875,5),'(b) Browser keyword search')
+canvas.paste(search,(875,45))
+y=local.height+70;label(canvas,(5,y),'(c) Retrieved full source text');canvas.paste(source,(0,y+40))
+canvas.save(S/'report_document_retrieval.jpg',quality=95)
 
-page('Governance, limits and reproducibility')
-doc.add_heading('Controls and operational responsibilities',2)
-p('Customers own assessments and acceptance; reviewers own quote decisions, issuance and content verification; administrators control model deployment and audit access. Services re-read identity and roles from PostgreSQL. Passwords use salted PBKDF2 SHA-256; opaque sessions are hashed in memory, expire after one hour and are revoked at logout. Exact-origin CORS and bounded login throttling support the classroom deployment. The Docker database has no published port; the API binds to local loopback.')
-p('Metadata retains provenance, definitions, hashes, versions and pricing snapshots. Intake validates content; audit triggers protect the action history. Failed training preserves the active model. Recovery requires a consistent database dump plus matching object/model files.')
-doc.add_heading('Scope and limits',2)
-p('Only fictional applicant records and public or synthetic documents are used. The health target is source-population diabetes status, not future disease incidence, general health or claims loss. The rate adjustments are illustrative classroom rules rather than actuarial estimates. Text labels never become individual diagnoses or premium inputs. External clinical/actuarial validation, representative labels, fairness evaluation, federated identity, distributed monitoring and production security remain outside this academic delivery.')
-p('The five synthetic training fixtures verify software behavior rather than improved medical accuracy. LinearSVC decisions are not calibrated probabilities; confidence remains NULL. Repeated selection on a fixed validation set can overfit, and medical-abstract results do not establish performance on general business documents. Browser role switching is a presentation control and confers no backend access; browser records are device/profile-local.')
-doc.add_heading('Data provenance',2)
-p('Health data is the CDC-derived UCI Diabetes Health Indicators dataset, DOI 10.24432/C53919. Medical Abstracts Text Classification is by Tim Schopf, Daniel Braun and Florian Matthes, DOI 10.1145/3582768.3582795, distributed under CC BY-SA 3.0. Retained dataset documentation preserves attribution, revisions and hashes. NIDDK snapshots and explicitly synthetic snippets support document demonstrations.')
-doc.add_heading('Delivery and reproduction',2)
-p('README.md is the startup entry point. Docker runs the API, PostgreSQL and worker, while scripts/docker_smoke.py reproduces the acceptance check. The concise submission contains this report, a short execution guide and selected evidence; the full source release preserves Parts I–III, code, schema, models, tests and full records. scripts/build_report.py is the single report source and generates docs/Li_Part4_Report.docx for both repository documentation and the submission ZIP.')
-p('The public workflow passed direct interaction testing. The synchronized public release passed review, acceptance, issuance, refresh persistence, JSON export, document inspection and demo reset. Docker acceptance separately verifies real database persistence.')
-doc.save(D/'Li_Part4_Report.docx');print(D/'Li_Part4_Report.docx')
+def replace_text(index,text):
+ par=base.paragraphs[index]
+ # Preserve paragraph properties and the first run's formatting.
+ if par.runs:
+  par.runs[0].text=text
+  for r in par.runs[1:]:r.text=''
+ else:par.add_run(text)
+def replace_picture(index,name,width):
+ par=base.paragraphs[index]
+ for r in list(par.runs):par._p.remove(r._r)
+ par.add_run().add_picture(str(S/name),width=Inches(width))
+replace_picture(28,'report_health_comparison.jpg',6.6)
+replace_text(29,'Figure 1. Three fictional profiles at USD 100,000 coverage: (a) low 6.57%, USD 100/month; (b) medium 22.91%, USD 110/month; (c) high 62.80%, USD 120/month. These are source-status score bands with illustrative 0%, 10% and 20% pricing adjustments, not clinical risk categories.')
+replace_text(31,'The reviewer approves, adjusts or rejects a quote with a reason. Only its customer can accept the reviewed amount; a reviewer then issues the policy within 30 days. Reviewed monthly premiums must be positive, at most USD 100,000 and limited to two decimal places.')
+replace_text(32,'Submission and issuance use atomic transactions. Issuance locks the quote and creates the contract, benefit, parties, annual premium and audit events together. Failures roll back; repeated issuance returns the existing policy. The screenshots show the role-specific actions for one browser record.')
+replace_picture(33,'report_workflow_sequence.jpg',6.3)
+replace_text(34,'Figure 2. Browser case Q-13/P4-13: (a) Reviewer changes USD 100 to USD 95; (b) Customer accepts USD 95/month; (c) Reviewer completes issuance at USD 100,000 coverage and USD 1,140 annual premium. The role selector and available actions change between views.')
+replace_text(35,'The USD 5 reduction is a fictional manual test adjustment. Browser issuance is simulated; the next page independently verifies actual database records with the same price values.')
+replace_text(47,'A reviewer or administrator imports sourced UTF-8 text. Changed content creates a new version and a worker job; the worker checks integrity and records the classification and model version. An inbox watcher also detects new or changed local files.')
+replace_text(48,'TF-IDF and LinearSVC classify five medical-abstract categories; separate keyword rules suggest business topics. Reviewers verify content and labels. Customers retrieve approved current documents with full text and source. Local retrieval uses TF-IDF; browser search matches keywords in twelve preloaded references. Figure 5 shows both modes and an opened search result.')
+replace_text(49,'Training requires at least five distinct approved documents with verified labels in two classes. The worker adds them to 5,991 training rows and evaluates on 1,498 fixed validation rows, excluding duplicates and protected data. Candidates may lose at most 0.02 macro-F1. An administrator controls publication and rollback; failed candidates leave the active model unchanged.')
+replace_picture(50,'report_document_retrieval.jpg',6.6)
+replace_text(51,'Figure 5. (a) Existing local source viewer. (b) Browser search for “premium” returns “Understanding a simulated quote,” highlights the match and identifies a synthetic fixture. (c) Opening the result reveals its full text and preloaded status. Keyword match fraction 1.000 is a retrieval measure, not model confidence; browser search runs no classification or training job.')
+replace_text(100,'README.md provides startup instructions; scripts/docker_smoke.py reproduces the acceptance check. The concise submission contains the report, execution guide and selected evidence. The full source includes Parts I–III, code, schema, models and tests. scripts/build_report.py preserves the user-edited Report_Base.docx and updates the report screenshots.')
+base.save(D/'Li_Part4_Report.docx')
+print(D/'Li_Part4_Report.docx')
