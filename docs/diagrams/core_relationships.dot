@@ -1,0 +1,22 @@
+digraph Core {
+ graph [newrank=true, rankdir=TB,bgcolor=white,pad="0.1",nodesep="0.25",ranksep="0.30",dpi=180];
+ node [shape=box,fontname="Helvetica",fontsize=11,margin="0.1,0.08"];edge [fontname="Helvetica",fontsize=9];
+ subgraph cluster_business {label="HEALTH TO POLICY";fontname="Helvetica-Bold";
+ customer [label="Customer"];
+ app [label="InsuranceApplication\nFK customer_id"];
+ assessment [label="HealthAssessment\nFK model_version_id"];
+ quote [label="Quote\nFK application_id, assessment_id\nFK issued_contract_id (optional)"];
+ contract [label="Contract"];
+ customer -> app [label="1 : 0..N"];app -> quote [label="1 : 0..N"];assessment -> quote [label="1 : 0..N"];quote -> contract [label="issuance link",style=dashed];
+ }
+ subgraph cluster_text {label="DOCUMENT TO MODEL INSIGHT";fontname="Helvetica-Bold";
+ document [label="DocumentVersion\nFK object_id, analysis_id (optional)"];
+ object [label="LakeObject"];
+ analysis [label="DocumentAnalysis\nFK object_id, model_version_id"];
+ 
+ document -> object [label="unique object FK"];document -> analysis [label="optional analysis FK"];object -> analysis [label="1 : 0..N"];
+ }
+ model [label="ModelVersion"];
+ model -> assessment [label="1 : 0..N"]; model -> analysis [label="1 : 0..N"];
+
+}

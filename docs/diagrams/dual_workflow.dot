@@ -1,0 +1,32 @@
+digraph Workflows {
+ graph [newrank=true, rankdir=TB, bgcolor=white, pad="0.15", nodesep="0.2", ranksep="0.24", dpi=180];
+ node [shape=box, fontname="Helvetica", fontsize=11, margin="0.10,0.07"]; edge [fontname="Helvetica", fontsize=9];
+ subgraph cluster_policy {
+ label="INSURANCE WORKFLOW";fontname="Helvetica-Bold";fontsize=13;
+ intake [label="CUSTOMER\nSubmit eight indicators + coverage"];
+ score [label="SYSTEM\nScore health status; propose price"];
+ review [shape=diamond,label="REVIEWER\nApprove / modify?"];
+ rejected [label="Rejected\nKeep original proposal"];
+ accept [label="CUSTOMER\nAccept reviewed amount"];
+ valid [shape=diamond,label="SYSTEM\nWithin 30 days?"];
+ expired [label="Expired\nBlock acceptance / issuance"];
+ issue [label="REVIEWER requests issuance\nSYSTEM rechecks expiry; commits policy"];
+ intake -> score -> review;review -> rejected [label="Reject"];review -> valid [label="Approve / modify"];
+ valid -> expired [label="No"];valid -> accept [label="Yes"];accept -> issue;
+ }
+ subgraph cluster_text {
+ label="DOCUMENT AND MODEL WORKFLOW";fontname="Helvetica-Bold";fontsize=13;
+ ingest [label="STAFF / FILE WATCHER\nIngest versioned text + provenance"];
+ analyze [label="WORKER\nAnalyze and persist model lineage"];
+ verify [label="REVIEWER\nConfirm topics and training labels"];
+ trigger [shape=diamond,label="5+ current documents\n2+ verified classes?"];
+ wait [label="Keep verified content\nWait for enough labels"];
+ train [label="WORKER\nTrain candidate; fixed validation"];
+ gate [shape=diamond,label="F1 decline\nwithin 0.02?"];
+ retain [label="Reject / fail candidate\nKeep active model"];
+ deploy [label="ADMIN\nExplicit promotion or rollback"];
+ ingest -> analyze -> verify -> trigger;trigger -> wait [label="No"];trigger -> train [label="Yes"];train -> gate;gate -> retain [label="No"];gate -> deploy [label="Yes"];
+ }
+
+ {rank=same;intake;ingest}
+}
